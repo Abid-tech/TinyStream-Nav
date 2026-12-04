@@ -1,0 +1,36 @@
+# Training configuration for TinyStream-Nav
+
+training:
+  seed: 42
+  device: "cuda"
+  mixed_precision: true
+
+  # Training duration
+  epochs: 100
+  batch_size: 1
+
+  # Optimizer
+  optimizer:
+    name: "AdamW"
+    learning_rate: 0.0001
+    weight_decay: 0.0001
+
+  # Learning rate scheduler
+  scheduler:
+    name: "CosineAnnealingLR"
+    warmup_epochs: 5
+    min_learning_rate: 0.000001
+
+  # Checkpoint settings
+  checkpoint:
+    save_dir: "outputs/checkpoints"
+    save_every: 5
+    resume: false
+
+  # Logging
+  logging:
+    log_dir: "outputs/logs"
+    log_every: 10
+
+  # Reproducibility
+  deterministic: true

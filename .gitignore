@@ -221,3 +221,46 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==========================================
+# TinyStream-Nav project-specific exclusions
+# ==========================================
+
+# Local environment and secrets
+.env.*
+!.env.example
+
+# Conda and local environments
+.conda/
+
+# Datasets: keep directory placeholders, ignore actual data
+/data/raw/*
+!/data/raw/.gitkeep
+
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Model checkpoints and pretrained weights
+/checkpoints/
+/pretrained_weights/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Generated experiment outputs
+/outputs/checkpoints/*
+!/outputs/checkpoints/.gitkeep
+
+/outputs/logs/*
+!/outputs/logs/.gitkeep
+
+/outputs/metrics/*
+!/outputs/metrics/.gitkeep
+
+# Generated model exports
+*.onnx
+
+# Operating system files
+.DS_Store
+Thumbs.db
