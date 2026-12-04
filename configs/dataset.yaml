@@ -1,0 +1,31 @@
+# Dataset configuration for TinyStream-Nav
+
+dataset:
+  name: "custom"
+  root_dir: "data"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  manifest_dir: "data/manifests"
+
+  # Image settings
+  image:
+    height: 480
+    width: 640
+    channels: 3
+    format: "jpg"
+
+  # Data loading
+  loader:
+    batch_size: 1
+    num_workers: 4
+    shuffle: false
+    pin_memory: true
+
+  # Dataset split
+  split:
+    train: 0.8
+    validation: 0.1
+    test: 0.1
+
+  # Reproducibility
+  seed: 42

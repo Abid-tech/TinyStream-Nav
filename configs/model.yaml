@@ -1,0 +1,29 @@
+# Student model configuration for TinyStream-Nav
+
+model:
+  name: "tinystream_nav"
+  architecture: "evggt"
+  pretrained: false
+
+  # Input configuration
+  input:
+    image_height: 480
+    image_width: 640
+    channels: 3
+
+  # Streaming configuration
+  streaming:
+    enabled: true
+    chunk_size: 4
+    memory_efficient: true
+
+  # Model dimensions
+  encoder:
+    feature_dim: 256
+    num_layers: 6
+    num_heads: 8
+
+  # Output configuration
+  outputs:
+    depth: true
+    camera_pose: true

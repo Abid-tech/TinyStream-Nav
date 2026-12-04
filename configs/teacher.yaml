@@ -1,0 +1,31 @@
+# Teacher model configuration for TinyStream-Nav
+
+teacher:
+  name: "VGGT"
+  pretrained: true
+
+  # Model source
+  source:
+    repository: "facebookresearch/vggt"
+    pretrained_weights: "checkpoints/vggt"
+
+  # Prediction settings
+  predictions:
+    depth: true
+    camera_pose: true
+    point_map: true
+    confidence: true
+
+  # Inference settings
+  inference:
+    batch_size: 1
+    image_height: 480
+    image_width: 640
+    use_mixed_precision: true
+    device: "cuda"
+
+  # Teacher supervision
+  supervision:
+    depth: true
+    camera_pose: true
+    point_map: true
