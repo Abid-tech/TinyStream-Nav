@@ -73,7 +73,6 @@ class TinyStreamTemporalDataset(Dataset):
         # Generate temporal windows independently per episode.
         for episode_id, episode_frames in sorted(episodes.items()):
 
-            # Sort frames numerically rather than alphabetically.
             episode_frames.sort(key=lambda item: item[0])
 
             frame_numbers = [
@@ -171,10 +170,14 @@ class TinyStreamTemporalDataset(Dataset):
             "geometry_sequence": torch.stack(
                 [sample["geometry"] for sample in inputs]
             ),
+            "camera_intrinsics_sequence": torch.stack(
+                [sample["camera_intrinsics"] for sample in inputs]
+            ),
             "target_rgb": target["rgb"],
             "target_depth": target["depth"],
             "target_mask": target["mask"],
             "target_geometry": target["geometry"],
+            "target_camera_intrinsics": target["camera_intrinsics"],
             "episode_id": window["episode_id"],
             "frame_ids": window["frame_ids"],
             "target_frame_id": window["target_frame_id"],

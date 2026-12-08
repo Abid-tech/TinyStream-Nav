@@ -13,10 +13,11 @@ class TinyStreamTorchDataset(Dataset):
     Convert TinyStream observations into PyTorch tensors.
 
     Tensor formats:
-        RGB:      (3, 336, 448), float32, normalized to [0, 1]
-        Depth:    (1, 336, 448), float32
-        Mask:     (1, 336, 448), bool
-        Geometry: (3, 336, 448), float32
+        RGB:               (3, 336, 448), float32, [0, 1]
+        Depth:             (1, 336, 448), float32
+        Mask:              (1, 336, 448), bool
+        Geometry:          (3, 336, 448), float32
+        Camera intrinsics: (3, 3), float32
     """
 
     def __init__(
@@ -89,11 +90,15 @@ class TinyStreamTorchDataset(Dataset):
             sample["geometry"], (2, 0, 1)
         ).copy()
 
+        # Camera intrinsics: 3x3 matrix.
+        camera_intrinsics = sample["camera_intrinsics"].copy()
+
         return {
             "rgb": torch.from_numpy(rgb),
             "depth": torch.from_numpy(depth),
             "mask": torch.from_numpy(mask),
             "geometry": torch.from_numpy(geometry),
+            "camera_intrinsics": torch.from_numpy(camera_intrinsics),
             "episode_id": sample["episode_id"],
             "frame_id": sample["frame_id"],
         }

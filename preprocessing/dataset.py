@@ -10,21 +10,30 @@ from PIL import Image
 TARGET_HEIGHT = 336
 TARGET_WIDTH = 448
 
+SOURCE_HEIGHT = 480
+SOURCE_WIDTH = 640
+
 
 class TinyStreamDataset:
     """
-    Loads processed RGB, depth, mask, and geometry observations.
+    Loads processed RGB, depth, mask, geometry, and camera intrinsics.
 
     Expected directory structure:
 
-    data/processed/
-        rgb/episode_000001/000000.png
-        depth/episode_000001/000000.npy
-        masks/episode_000001/000000_mask.npy
-        geometry/episode_000001/000000.npy
+    data/
+        raw/
+            episodes/
+                episode_000001/
+                    poses/
+                        000000.npz
+
+        processed/
+            rgb/episode_000001/000000.png
+            depth/episode_000001/000000.npy
+            masks/episode_000001/000000_mask.npy
+            geometry/episode_000001/000000.npy
 
     Split filtering is supported through the dataset manifest.
-    Only explicitly assigned splits are accepted.
     """
 
     VALID_SPLITS = {"train", "validation", "test"}
@@ -40,6 +49,10 @@ class TinyStreamDataset:
         self.depth_root = self.processed_root / "depth"
         self.mask_root = self.processed_root / "masks"
         self.geometry_root = self.processed_root / "geometry"
+
+        self.raw_episodes_root = (
+            self.dataset_root / "data" / "raw" / "episodes"
+        )
 
         self.split = split
         self.samples = []
@@ -61,6 +74,7 @@ class TinyStreamDataset:
             self.depth_root,
             self.mask_root,
             self.geometry_root,
+            self.raw_episodes_root,
         ]
 
         for directory in directories:
@@ -124,7 +138,10 @@ class TinyStreamDataset:
                     f"Duplicate episode in manifest: {episode_id}"
                 )
 
-            if episode_split is not None and episode_split not in self.VALID_SPLITS:
+            if (
+                episode_split is not None
+                and episode_split not in self.VALID_SPLITS
+            ):
                 raise ValueError(
                     f"Invalid split '{episode_split}' for {episode_id}."
                 )
@@ -133,7 +150,9 @@ class TinyStreamDataset:
 
         return split_mapping
 
-    def _validate_array(self, array, expected_shape, name, episode_id, frame_id):
+    def _validate_array(
+        self, array, expected_shape, name, episode_id, frame_id
+    ):
         """Validate array shape, numerical values, and dtype."""
 
         if array.shape != expected_shape:
@@ -154,6 +173,69 @@ class TinyStreamDataset:
                 f"{name} contains NaN or infinite values in "
                 f"{episode_id}/{frame_id}."
             )
+
+    def _load_camera_intrinsics(
+        self, pose_path, episode_id, frame_id
+    ):
+        """
+        Load original camera intrinsics and scale them
+        to the processed image resolution.
+        """
+
+        if not pose_path.is_file():
+            raise FileNotFoundError(
+                f"Pose file not found: {pose_path}"
+            )
+
+        try:
+            with np.load(pose_path, allow_pickle=False) as data:
+
+                if "camera_intrinsics" not in data.files:
+                    raise ValueError(
+                        f"camera_intrinsics missing in "
+                        f"{episode_id}/{frame_id}"
+                    )
+
+                intrinsics = data["camera_intrinsics"].astype(
+                    np.float64
+                )
+
+        except (OSError, ValueError, EOFError) as exc:
+            raise ValueError(
+                f"Could not load camera intrinsics for "
+                f"{episode_id}/{frame_id}"
+            ) from exc
+
+        if intrinsics.shape != (3, 3):
+            raise ValueError(
+                f"Invalid intrinsics shape in "
+                f"{episode_id}/{frame_id}: {intrinsics.shape}"
+            )
+
+        if not np.isfinite(intrinsics).all():
+            raise ValueError(
+                f"Non-finite intrinsics in "
+                f"{episode_id}/{frame_id}"
+            )
+
+        if intrinsics[0, 0] <= 0 or intrinsics[1, 1] <= 0:
+            raise ValueError(
+                f"Invalid focal lengths in "
+                f"{episode_id}/{frame_id}"
+            )
+
+        scale_x = TARGET_WIDTH / SOURCE_WIDTH
+        scale_y = TARGET_HEIGHT / SOURCE_HEIGHT
+
+        scale_matrix = np.diag([
+            scale_x,
+            scale_y,
+            1.0,
+        ])
+
+        resized_intrinsics = scale_matrix @ intrinsics
+
+        return resized_intrinsics.astype(np.float32)
 
     def _build_index(self):
         """Find complete observations across all selected episodes."""
@@ -211,16 +293,23 @@ class TinyStreamDataset:
             mask_dir = self.mask_root / episode_id
             geometry_dir = self.geometry_root / episode_id
 
+            pose_dir = (
+                self.raw_episodes_root
+                / episode_id
+                / "poses"
+            )
+
             modality_dirs = [
                 depth_dir,
                 mask_dir,
                 geometry_dir,
+                pose_dir,
             ]
 
             for directory in modality_dirs:
                 if not directory.is_dir():
                     raise FileNotFoundError(
-                        f"Missing processed modality directory "
+                        f"Missing required modality directory "
                         f"for {episode_id}: {directory}"
                     )
 
@@ -232,13 +321,22 @@ class TinyStreamDataset:
                 )
 
             rgb_stems = {path.stem for path in rgb_files}
-            depth_stems = {path.stem for path in depth_dir.glob("*.npy")}
+
+            depth_stems = {
+                path.stem for path in depth_dir.glob("*.npy")
+            }
+
             mask_stems = {
                 path.stem.removesuffix("_mask")
                 for path in mask_dir.glob("*_mask.npy")
             }
+
             geometry_stems = {
                 path.stem for path in geometry_dir.glob("*.npy")
+            }
+
+            pose_stems = {
+                path.stem for path in pose_dir.glob("*.npz")
             }
 
             expected_stems = {
@@ -246,6 +344,7 @@ class TinyStreamDataset:
                 "depth": depth_stems,
                 "mask": mask_stems,
                 "geometry": geometry_stems,
+                "pose": pose_stems,
             }
 
             reference_stems = rgb_stems
@@ -270,6 +369,7 @@ class TinyStreamDataset:
                     "depth_path": depth_dir / f"{frame_id}.npy",
                     "mask_path": mask_dir / f"{frame_id}_mask.npy",
                     "geometry_path": geometry_dir / f"{frame_id}.npy",
+                    "pose_path": pose_dir / f"{frame_id}.npz",
                 }
 
                 self.samples.append(sample)
@@ -405,11 +505,19 @@ class TinyStreamDataset:
                 f"{episode_id}/{frame_id}."
             )
 
+        # Load and resize camera intrinsics.
+        camera_intrinsics = self._load_camera_intrinsics(
+            sample["pose_path"],
+            episode_id,
+            frame_id,
+        )
+
         return {
             "rgb": rgb,
             "depth": depth,
             "mask": mask,
             "geometry": geometry,
+            "camera_intrinsics": camera_intrinsics,
             "episode_id": episode_id,
             "frame_id": frame_id,
         }
