@@ -89,7 +89,11 @@ def test_intrinsics_are_resized_correctly(sample_dataset):
 
     assert intrinsics.shape == (3, 3)
     assert intrinsics.dtype == np.float32
-    np.testing.assert_allclose(intrinsics, EXPECTED_K)
+
+    np.testing.assert_allclose(
+        intrinsics,
+        EXPECTED_K,
+    )
 
 
 def test_pytorch_intrinsics(sample_dataset):
@@ -143,11 +147,14 @@ def test_missing_intrinsics_raises_error(sample_dataset):
         / "episode_000001" / "poses" / "000000.npz"
     )
 
-    np.savez(pose_path, other_field=np.array([1]))
+    np.savez(
+        pose_path,
+        other_field=np.array([1]),
+    )
 
     dataset = TinyStreamDataset(sample_dataset)
 
-    with pytest.raises(ValueError, match="camera_intrinsics"):
+    with pytest.raises(ValueError, match="camera intrinsics"):
         dataset[0]
 
 
