@@ -1,8 +1,9 @@
 
-"""RGB image preprocessing for TinyStream-Nav."""
+"""Shared RGB preprocessing for TinyStream-Nav."""
 
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 
@@ -11,16 +12,7 @@ TARGET_HEIGHT = 336
 
 
 def resize_rgb(image, target_size=(TARGET_WIDTH, TARGET_HEIGHT)):
-    """
-    Convert an image to RGB and resize it using bicubic interpolation.
-
-    Args:
-        image: PIL Image object.
-        target_size: (width, height).
-
-    Returns:
-        Resized RGB PIL Image.
-    """
+    """Convert an image to RGB and resize it using bicubic interpolation."""
 
     if not isinstance(image, Image.Image):
         raise TypeError("Input must be a PIL Image.")
@@ -36,6 +28,33 @@ def resize_rgb(image, target_size=(TARGET_WIDTH, TARGET_HEIGHT)):
         (width, height),
         resample=Image.Resampling.BICUBIC,
     )
+
+
+def preprocess_rgb(image, target_size=(TARGET_WIDTH, TARGET_HEIGHT)):
+    """
+    Shared RGB preprocessing for training and inference.
+
+    Returns:
+        NumPy float32 array with shape (3, H, W), values in [0, 1].
+    """
+
+    if isinstance(image, np.ndarray):
+        if image.ndim != 3 or image.shape[2] not in (3, 4):
+            raise ValueError("RGB input must have shape (H, W, 3 or 4).")
+
+        if image.dtype != np.uint8:
+            raise TypeError("RGB NumPy input must use uint8 values.")
+
+        image = Image.fromarray(image)
+
+    if not isinstance(image, Image.Image):
+        raise TypeError("Input must be a PIL Image or uint8 NumPy array.")
+
+    image = resize_rgb(image, target_size)
+
+    rgb = np.asarray(image, dtype=np.float32) / 255.0
+
+    return np.transpose(rgb, (2, 0, 1)).copy()
 
 
 def process_rgb_file(input_path, output_path):
@@ -67,12 +86,7 @@ def process_episode(episode_id, dataset_root, output_root=None):
     output_root = Path(output_root)
 
     input_dir = (
-        dataset_root
-        / "data"
-        / "raw"
-        / "episodes"
-        / episode_id
-        / "rgb"
+        dataset_root / "data" / "raw" / "episodes" / episode_id / "rgb"
     )
 
     output_dir = output_root / "rgb" / episode_id
@@ -98,7 +112,6 @@ def process_episode(episode_id, dataset_root, output_root=None):
 
     for image_path in image_files:
         output_path = output_dir / f"{image_path.stem}.png"
-
         process_rgb_file(image_path, output_path)
         processed_count += 1
 

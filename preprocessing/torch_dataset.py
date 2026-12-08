@@ -6,6 +6,7 @@ import torch
 from torch.utils.data import Dataset
 
 from preprocessing.dataset import TinyStreamDataset
+from preprocessing.image_processor import preprocess_rgb
 
 
 class TinyStreamTorchDataset(Dataset):
@@ -75,9 +76,8 @@ class TinyStreamTorchDataset(Dataset):
 
         sample = self.dataset[self.indices[index]]
 
-        # RGB: HWC -> CHW, normalize to [0, 1].
-        rgb = sample["rgb"].astype(np.float32) / 255.0
-        rgb = np.transpose(rgb, (2, 0, 1)).copy()
+        # RGB: shared preprocessing, HWC uint8 -> CHW float32 [0, 1].
+        rgb = preprocess_rgb(sample["rgb"])
 
         # Depth: HW -> 1HW.
         depth = sample["depth"][None, :, :].copy()
