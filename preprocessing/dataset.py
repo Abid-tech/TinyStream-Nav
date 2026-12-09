@@ -16,7 +16,8 @@ SOURCE_WIDTH = 640
 
 class TinyStreamDataset:
     """
-    Loads processed RGB, depth, mask, geometry, and camera intrinsics.
+    Loads processed RGB, depth, mask, geometry,
+    camera intrinsics, and camera poses.
 
     Expected directory structure:
 
@@ -153,7 +154,7 @@ class TinyStreamDataset:
     def _validate_array(
         self, array, expected_shape, name, episode_id, frame_id
     ):
-        """Validate array shape, numerical values, and dtype."""
+        """Validate array shape and numerical values."""
 
         if array.shape != expected_shape:
             raise ValueError(
@@ -236,6 +237,88 @@ class TinyStreamDataset:
         resized_intrinsics = scale_matrix @ intrinsics
 
         return resized_intrinsics.astype(np.float32)
+
+    def _load_camera_pose(
+        self, pose_path, episode_id, frame_id
+    ):
+        """
+        Load the world-from-camera transformation matrix.
+
+        The returned matrix transforms camera-coordinate
+        points into Habitat world coordinates.
+        """
+
+        if not pose_path.is_file():
+            raise FileNotFoundError(
+                f"Pose file not found: {pose_path}"
+            )
+
+        try:
+            with np.load(pose_path, allow_pickle=False) as data:
+
+                if "camera_pose" not in data.files:
+                    return None
+
+                camera_pose = data["camera_pose"].astype(
+                    np.float64
+                )
+
+        except (OSError, ValueError, EOFError) as exc:
+            raise ValueError(
+                f"Could not load camera pose for "
+                f"{episode_id}/{frame_id}"
+            ) from exc
+
+        if camera_pose.shape != (4, 4):
+            raise ValueError(
+                f"Invalid camera pose shape in "
+                f"{episode_id}/{frame_id}: {camera_pose.shape}"
+            )
+
+        if not np.isfinite(camera_pose).all():
+            raise ValueError(
+                f"Non-finite camera pose in "
+                f"{episode_id}/{frame_id}"
+            )
+
+        expected_bottom_row = np.array(
+            [0.0, 0.0, 0.0, 1.0],
+            dtype=np.float64,
+        )
+
+        if not np.allclose(
+            camera_pose[3],
+            expected_bottom_row,
+            atol=1e-5,
+        ):
+            raise ValueError(
+                f"Invalid homogeneous camera pose matrix in "
+                f"{episode_id}/{frame_id}"
+            )
+
+        rotation = camera_pose[:3, :3]
+
+        if not np.allclose(
+            rotation.T @ rotation,
+            np.eye(3),
+            atol=1e-4,
+        ):
+            raise ValueError(
+                f"Camera rotation is not orthonormal in "
+                f"{episode_id}/{frame_id}"
+            )
+
+        if not np.isclose(
+            np.linalg.det(rotation),
+            1.0,
+            atol=1e-4,
+        ):
+            raise ValueError(
+                f"Invalid camera rotation determinant in "
+                f"{episode_id}/{frame_id}"
+            )
+
+        return camera_pose.astype(np.float32)
 
     def _build_index(self):
         """Find complete observations across all selected episodes."""
@@ -512,12 +595,20 @@ class TinyStreamDataset:
             frame_id,
         )
 
+        # Load world-from-camera transformation.
+        camera_pose = self._load_camera_pose(
+            sample["pose_path"],
+            episode_id,
+            frame_id,
+        )
+
         return {
             "rgb": rgb,
             "depth": depth,
             "mask": mask,
             "geometry": geometry,
             "camera_intrinsics": camera_intrinsics,
+            "camera_pose": camera_pose,
             "episode_id": episode_id,
             "frame_id": frame_id,
         }

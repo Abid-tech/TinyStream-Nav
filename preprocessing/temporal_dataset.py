@@ -1,19 +1,99 @@
 
-"""Temporal sequence dataset for TinyStream-Nav."""
+"""Temporal sequence dataset with ground-truth relative pose labels."""
 
+import numpy as np
 import torch
 from torch.utils.data import Dataset
 
 from preprocessing.torch_dataset import TinyStreamTorchDataset
 
 
-class TinyStreamTemporalDataset(Dataset):
+def temporal_collate_fn(batch):
     """
-    Create past-frame sequences and their next-frame targets.
+    Collate temporal samples while preserving optional fields.
 
-    Sequences are generated independently within each episode.
-    No sequence can cross an episode boundary or a missing frame.
+    Tensor fields are stacked. Optional tensor fields remain None when
+    every sample is None; mixed None/tensor values raise an error.
+    Metadata fields remain Python lists.
     """
+    if not batch:
+        raise ValueError("Cannot collate an empty batch.")
+
+    collated = {}
+    keys = batch[0].keys()
+
+    for key in keys:
+        values = [sample[key] for sample in batch]
+
+        if all(value is None for value in values):
+            collated[key] = None
+        elif any(value is None for value in values):
+            raise ValueError(
+                f"Mixed missing and present values in batch field '{key}'. "
+                "Ensure optional modalities are consistently available."
+            )
+        elif all(torch.is_tensor(value) for value in values):
+            collated[key] = torch.stack(values, dim=0)
+        else:
+            collated[key] = values
+
+    return collated
+
+
+def compute_relative_pose(source_pose, target_pose, epsilon=1e-6):
+    """Compute relative camera motion from source to target."""
+
+    source_pose = np.asarray(source_pose, dtype=np.float32)
+    target_pose = np.asarray(target_pose, dtype=np.float32)
+
+    if source_pose.shape != (4, 4) or target_pose.shape != (4, 4):
+        raise ValueError("Camera poses must have shape (4, 4).")
+
+    if not np.isfinite(source_pose).all() or not np.isfinite(target_pose).all():
+        raise ValueError("Camera poses contain NaN or infinity.")
+
+    source_rotation = source_pose[:3, :3]
+    target_rotation = target_pose[:3, :3]
+
+    source_position = source_pose[:3, 3]
+    target_position = target_pose[:3, 3]
+
+    relative_rotation = source_rotation.T @ target_rotation
+
+    relative_translation = (
+        source_rotation.T @ (target_position - source_position)
+    )
+
+    translation_magnitude = np.linalg.norm(relative_translation)
+
+    if translation_magnitude > epsilon:
+        translation_direction = (
+            relative_translation / translation_magnitude
+        ).astype(np.float32)
+        direction_mask = 1.0
+    else:
+        translation_direction = np.zeros(3, dtype=np.float32)
+        direction_mask = 0.0
+
+    return {
+        "relative_rotation": torch.from_numpy(
+            relative_rotation.astype(np.float32)
+        ),
+        "translation_direction": torch.from_numpy(
+            translation_direction
+        ),
+        "translation_magnitude": torch.tensor(
+            translation_magnitude, dtype=torch.float32
+        ),
+        "pose_mask": torch.tensor(1.0, dtype=torch.float32),
+        "direction_mask": torch.tensor(
+            direction_mask, dtype=torch.float32
+        ),
+    }
+
+
+class TinyStreamTemporalDataset(Dataset):
+    """Create past-frame sequences and their next-frame targets."""
 
     def __init__(
         self,
@@ -22,17 +102,13 @@ class TinyStreamTemporalDataset(Dataset):
         stride=1,
         split=None,
     ):
-        # Validate sequence parameters.
         if (
             not isinstance(sequence_length, int)
             or isinstance(sequence_length, bool)
         ):
             raise TypeError("Sequence length must be an integer.")
 
-        if (
-            not isinstance(stride, int)
-            or isinstance(stride, bool)
-        ):
+        if not isinstance(stride, int) or isinstance(stride, bool):
             raise TypeError("Stride must be an integer.")
 
         if sequence_length <= 0:
@@ -42,14 +118,12 @@ class TinyStreamTemporalDataset(Dataset):
             raise ValueError("Stride must be positive.")
 
         self.sequence_length = sequence_length
-        self.stride = stride
 
         self.dataset = TinyStreamTorchDataset(
             dataset_root=dataset_root,
             split=split,
         )
 
-        # Group observation indices by episode.
         episodes = {}
 
         for index, sample in enumerate(self.dataset.dataset.samples):
@@ -70,20 +144,12 @@ class TinyStreamTemporalDataset(Dataset):
 
         self.windows = []
 
-        # Generate temporal windows independently per episode.
         for episode_id, episode_frames in sorted(episodes.items()):
-
             episode_frames.sort(key=lambda item: item[0])
 
-            frame_numbers = [
-                item[0] for item in episode_frames
-            ]
+            frame_numbers = [item[0] for item in episode_frames]
+            indices = [item[1] for item in episode_frames]
 
-            indices = [
-                item[1] for item in episode_frames
-            ]
-
-            # Ensure that no frames are missing.
             for i in range(1, len(frame_numbers)):
                 if frame_numbers[i] != frame_numbers[i - 1] + 1:
                     raise ValueError(
@@ -92,8 +158,6 @@ class TinyStreamTemporalDataset(Dataset):
                         f"{frame_numbers[i - 1]} -> {frame_numbers[i]}"
                     )
 
-            # Inputs contain sequence_length frames.
-            # The following frame becomes the prediction target.
             window_size = sequence_length + 1
 
             for start in range(
@@ -125,16 +189,13 @@ class TinyStreamTemporalDataset(Dataset):
         if not self.windows:
             raise RuntimeError(
                 "No temporal windows could be generated. "
-                "Check the episode lengths and sequence length."
+                "Check episode lengths and sequence length."
             )
 
     def __len__(self):
-        """Return the total number of temporal windows."""
         return len(self.windows)
 
     def __getitem__(self, index):
-        """Load one temporal window and its next-frame target."""
-
         if not isinstance(index, int) or isinstance(index, bool):
             raise TypeError("Window index must be an integer.")
 
@@ -142,22 +203,64 @@ class TinyStreamTemporalDataset(Dataset):
             index += len(self.windows)
 
         if index < 0 or index >= len(self.windows):
-            raise IndexError(
-                "Temporal dataset index out of range."
-            )
+            raise IndexError("Temporal dataset index out of range.")
 
         window = self.windows[index]
 
-        # Load input observations.
         inputs = [
             self.dataset[i]
             for i in window["input_indices"]
         ]
 
-        # Load the next-frame target.
         target = self.dataset[window["target_index"]]
 
+        # Generate pose labels only when the required poses exist.
+        if (
+            inputs[-1]["camera_pose"] is not None
+            and target["camera_pose"] is not None
+        ):
+            pose_labels = compute_relative_pose(
+                inputs[-1]["camera_pose"],
+                target["camera_pose"],
+            )
+        else:
+            pose_labels = {
+                "relative_rotation": torch.zeros(
+                    (3, 3), dtype=torch.float32
+                ),
+                "translation_direction": torch.zeros(
+                    3, dtype=torch.float32
+                ),
+                "translation_magnitude": torch.tensor(0.0),
+                "pose_mask": torch.tensor(0.0),
+                "direction_mask": torch.tensor(0.0),
+            }
+
+        # Optional 64x64 inputs must be consistently present within a window.
+        depth64_presence = [
+            sample["depth_64"] is not None for sample in inputs
+        ]
+        mask64_presence = [
+            sample["depth_mask_64"] is not None for sample in inputs
+        ]
+
+        if any(depth64_presence) and not all(depth64_presence):
+            raise ValueError(
+                f"Incomplete 64x64 depth sequence in {window['episode_id']}."
+            )
+
+        if any(mask64_presence) and not all(mask64_presence):
+            raise ValueError(
+                f"Incomplete 64x64 depth-mask sequence in {window['episode_id']}."
+            )
+
+        if (target["depth_64"] is None) != (target["depth_mask_64"] is None):
+            raise ValueError(
+                f"Target 64x64 depth/mask mismatch in {window['episode_id']}."
+            )
+
         return {
+            # Existing input sequences.
             "rgb_sequence": torch.stack(
                 [sample["rgb"] for sample in inputs]
             ),
@@ -167,17 +270,58 @@ class TinyStreamTemporalDataset(Dataset):
             "mask_sequence": torch.stack(
                 [sample["mask"] for sample in inputs]
             ),
+
+            # New 64x64 input sequences.
+            "depth_64_sequence": (
+                torch.stack([sample["depth_64"] for sample in inputs])
+                if all(sample["depth_64"] is not None for sample in inputs)
+                else None
+            ),
+            "depth_mask_64_sequence": (
+                torch.stack(
+                    [sample["depth_mask_64"] for sample in inputs]
+                )
+                if all(
+                    sample["depth_mask_64"] is not None
+                    for sample in inputs
+                )
+                else None
+            ),
+
             "geometry_sequence": torch.stack(
                 [sample["geometry"] for sample in inputs]
             ),
             "camera_intrinsics_sequence": torch.stack(
                 [sample["camera_intrinsics"] for sample in inputs]
             ),
+            "camera_pose_sequence": (
+                torch.stack(
+                    [sample["camera_pose"] for sample in inputs]
+                )
+                if all(
+                    sample["camera_pose"] is not None
+                    for sample in inputs
+                )
+                else None
+            ),
+
+            # Existing target fields.
             "target_rgb": target["rgb"],
             "target_depth": target["depth"],
             "target_mask": target["mask"],
+
+            # New 64x64 target fields.
+            "target_depth_64": target["depth_64"],
+            "target_depth_mask_64": target["depth_mask_64"],
+
             "target_geometry": target["geometry"],
             "target_camera_intrinsics": target["camera_intrinsics"],
+            "target_camera_pose": target["camera_pose"],
+
+            # Ground-truth relative pose labels.
+            **pose_labels,
+
+            # Sequence metadata.
             "episode_id": window["episode_id"],
             "frame_ids": window["frame_ids"],
             "target_frame_id": window["target_frame_id"],
