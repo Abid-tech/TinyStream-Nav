@@ -270,3 +270,6 @@ tests/sample_images/
 # Habitat datasets: store separately (Google Drive / Hugging Face)
 /data/versioned_data/
 /data/scene_datasets/
+
+# Generated VGGT teacher cache
+/data/teacher/
