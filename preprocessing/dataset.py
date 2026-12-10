@@ -85,69 +85,59 @@ class TinyStreamDataset:
                 )
 
     def _load_manifest(self):
-        """Load the dataset manifest when split filtering is requested."""
-
-        manifest_path = (
-            self.dataset_root
-            / "data"
-            / "manifests"
-            / "sample_manifest.json"
-        )
-
-        if not manifest_path.is_file():
-            raise FileNotFoundError(
-                f"Cannot filter by split. Manifest not found: "
-                f"{manifest_path}"
-            )
-
+        """Load episode split assignments from data/splits/episode_splits.json."""
         import json
 
+        split_path = (
+            self.dataset_root
+            / "data"
+            / "splits"
+            / "episode_splits.json"
+        )
+
+        if not split_path.is_file():
+            raise FileNotFoundError(
+                f"Cannot filter by split. Split file not found: {split_path}"
+            )
+
         try:
-            with manifest_path.open("r", encoding="utf-8") as file:
-                manifest = json.load(file)
+            with split_path.open("r", encoding="utf-8") as file:
+                split_data = json.load(file)
         except (OSError, json.JSONDecodeError) as exc:
             raise ValueError(
-                f"Could not read dataset manifest: {manifest_path}"
+                f"Could not read episode split file: {split_path}"
             ) from exc
 
-        if not isinstance(manifest, dict):
-            raise ValueError("Dataset manifest must be a JSON object.")
-
-        records = manifest.get("episodes")
-
-        if not isinstance(records, list):
-            raise ValueError(
-                "Dataset manifest must contain an episodes list."
-            )
+        if not isinstance(split_data, dict):
+            raise ValueError("Episode split file must be a JSON object.")
 
         split_mapping = {}
 
-        for record in records:
-            if not isinstance(record, dict):
-                raise ValueError("Invalid episode record in manifest.")
+        for split_name in self.VALID_SPLITS:
+            episode_ids = split_data.get(split_name)
 
-            episode_id = record.get("episode_id")
-            episode_split = record.get("split")
-
-            if not episode_id:
+            if not isinstance(episode_ids, list):
                 raise ValueError(
-                    "Manifest episode record is missing episode_id."
+                    f"Split file must contain a list for '{split_name}'."
                 )
 
-            if episode_id in split_mapping:
-                raise ValueError(
-                    f"Duplicate episode in manifest: {episode_id}"
-                )
+            for episode_id in episode_ids:
+                if not isinstance(episode_id, str) or not episode_id.strip():
+                    raise ValueError(
+                        f"Invalid episode ID in '{split_name}' split."
+                    )
 
-            if (
-                episode_split is not None
-                and episode_split not in self.VALID_SPLITS
-            ):
-                raise ValueError(
-                    f"Invalid split '{episode_split}' for {episode_id}."
-                )
+                if episode_id in split_mapping:
+                    previous_split = split_mapping[episode_id]
+                    raise ValueError(
+                        f"Episode {episode_id} appears in both "
+                        f"'{previous_split}' and '{split_name}' splits."
+                    )
 
-            split_mapping[episode_id] = episode_split
+                split_mapping[episode_id] = split_name
+
+        if not split_mapping:
+            raise ValueError("The episode split file contains no assignments.")
 
         return split_mapping
 
