@@ -6,6 +6,7 @@ import torch
 from torch.utils.data import Dataset
 
 from preprocessing.torch_dataset import TinyStreamTorchDataset
+from preprocessing.teacher_cache import VGGTTeacherCache
 
 
 def temporal_collate_fn(batch):
@@ -101,6 +102,8 @@ class TinyStreamTemporalDataset(Dataset):
         sequence_length=3,
         stride=1,
         split=None,
+        teacher_cache_dir=None,
+        enable_teacher_pose_supervision=False,
     ):
         if (
             not isinstance(sequence_length, int)
@@ -118,6 +121,14 @@ class TinyStreamTemporalDataset(Dataset):
             raise ValueError("Stride must be positive.")
 
         self.sequence_length = sequence_length
+
+        self.teacher_cache = None
+        if teacher_cache_dir is not None:
+            self.teacher_cache = VGGTTeacherCache(
+                teacher_cache_dir,
+                expected_window=8,
+                enable_pose_supervision=enable_teacher_pose_supervision,
+            )
 
         self.dataset = TinyStreamTorchDataset(
             dataset_root=dataset_root,
@@ -259,7 +270,34 @@ class TinyStreamTemporalDataset(Dataset):
                 f"Target 64x64 depth/mask mismatch in {window['episode_id']}."
             )
 
+        # VGGT cache labels are indexed by target frame t and represent
+        # the pair (t-1, t). They are kept distinct from Habitat labels.
+        teacher_labels = {}
+        if self.teacher_cache is not None:
+            teacher = self.teacher_cache.get_frame(
+                window["episode_id"], window["target_frame_id"]
+            )
+            teacher_labels = {
+                "teacher_depth": torch.from_numpy(teacher["teacher_depth"][None]),
+                "teacher_depth_conf": torch.from_numpy(teacher["teacher_depth_conf"][None]),
+                "teacher_intrinsics": torch.from_numpy(teacher["teacher_intrinsics"]),
+                "teacher_relative_rotation": torch.from_numpy(teacher["teacher_rel_rotation"]),
+                "teacher_translation_direction": torch.from_numpy(teacher["teacher_rel_direction"]),
+                "teacher_relative_translation": torch.from_numpy(teacher["teacher_rel_translation"]),
+                "teacher_pair_valid": torch.tensor(teacher["teacher_pair_valid"]),
+                "teacher_pose_supervision_valid": torch.tensor(
+                    teacher["teacher_pose_supervision_valid"]
+                ),
+                "teacher_window_start": torch.tensor(
+                    teacher["teacher_window_start"], dtype=torch.int64
+                ),
+                "teacher_frame_index": torch.tensor(
+                    teacher["teacher_frame_index"], dtype=torch.int64
+                ),
+            }
+
         return {
+            **teacher_labels,
             # Existing input sequences.
             "rgb_sequence": torch.stack(
                 [sample["rgb"] for sample in inputs]

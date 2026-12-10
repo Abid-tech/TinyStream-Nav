@@ -79,3 +79,60 @@ These should be added only after Part B outputs and their data contract are avai
 - The reported dataset is an initial pilot collection, not the final full-scale research dataset.
 - The split is episode-level to prevent frames from the same episode leaking across train/validation/test.
 - Preserve unrelated working-tree modifications when committing Part C changes.
+
+
+## Part B VGGT teacher-cache integration
+
+Extract the Part B archive so the episode files are located at:
+
+```text
+data/teacher/vggt1b_w8/
+  episode_000001.npz
+  ...
+  episode_000015.npz
+```
+
+The cache is indexed by the original RGB frame index. For a target frame `t`,
+`rel_rotation[t]`, `rel_dir[t]`, and `rel_trans[t]` describe the pair
+`(t-1, t)`. The first frame has no previous-pair label and must have
+`pair_valid=False`.
+
+Validate all cache files against the Part A manifest:
+
+```powershell
+python -m preprocessing.validate_teacher_cache --dataset-root . --cache-root data/teacher/vggt1b_w8
+```
+
+Create temporal samples with teacher fields:
+
+```python
+from preprocessing.temporal_dataset import TinyStreamTemporalDataset, temporal_collate_fn
+from torch.utils.data import DataLoader
+
+dataset = TinyStreamTemporalDataset(
+    dataset_root=".",
+    sequence_length=3,
+    stride=1,
+    teacher_cache_dir="data/teacher/vggt1b_w8",
+    enable_teacher_pose_supervision=False,
+)
+loader = DataLoader(dataset, batch_size=4, collate_fn=temporal_collate_fn)
+```
+
+Teacher depth/confidence are returned at VGGT's native `392x518` crop
+resolution and in VGGT-native scale. Teacher intrinsics are also in the
+VGGT crop coordinate system. They are intentionally not substituted for
+Habitat metric depth or Part C resized camera intrinsics.
+
+**Pose supervision remains disabled by default.** The Part B cache report
+marks `habitat_conversion_ok (forward = +z 0.25 m)` as false. Do not combine
+VGGT relative pose labels with Habitat pose labels or enable teacher pose
+supervision until the camera-axis, pose-direction, translation-scale, and
+intrinsics conventions are calibrated and independently validated.
+
+Teacher fields added to each temporal sample (when a cache directory is
+provided): `teacher_depth`, `teacher_depth_conf`, `teacher_intrinsics`,
+`teacher_relative_rotation`, `teacher_translation_direction`,
+`teacher_relative_translation`, `teacher_pair_valid`,
+`teacher_pose_supervision_valid`, `teacher_window_start`, and
+`teacher_frame_index`.

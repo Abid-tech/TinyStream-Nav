@@ -1,31 +1,22 @@
-# Teacher model configuration for TinyStream-Nav
-
+# Part B VGGT teacher-cache integration settings.
 teacher:
-  name: "VGGT"
-  pretrained: true
-
-  # Model source
-  source:
-    repository: "facebookresearch/vggt"
-    pretrained_weights: "checkpoints/vggt"
-
-  # Prediction settings
-  predictions:
+  name: "VGGT-1B"
+  checkpoint: "facebook/VGGT-1B"
+  cache:
+    directory: "data/teacher/vggt1b_w8"
+    window_size: 8
+    input_resolution: [392, 518]
+    preprocessing: "VGGT load_and_preprocess_images(mode=crop)"
+    depth_units: "vggt_native_scale"
+    pose_convention: "opencv_c2w; rel = inv(T[t-1]) @ T[t]"
+  outputs:
     depth: true
-    camera_pose: true
-    point_map: true
-    confidence: true
-
-  # Inference settings
-  inference:
-    batch_size: 1
-    image_height: 480
-    image_width: 640
-    use_mixed_precision: true
-    device: "cuda"
-
-  # Teacher supervision
+    depth_confidence: true
+    intrinsics: true
+    relative_rotation: true
+    relative_translation_direction: true
+    relative_translation: true
   supervision:
+    # Enable only after Habitat-to-VGGT conversion is independently verified.
     depth: true
-    camera_pose: true
-    point_map: true
+    pose: false
