@@ -1,0 +1,15 @@
+# VGGT teacher configuration (Phase 1, Part B)
+
+teacher:
+  # Hugging Face id, or a path to a downloaded model.pt (e.g. on Google Drive):
+  #   checkpoint: /content/drive/MyDrive/TinyStream-Nav/checkpoints/vggt/model.pt
+  checkpoint: facebook/VGGT-1B
+  window: 8          # past-only window W: frame t sees frames t-W+1 .. t
+  device: cuda
+  dtype: auto        # bfloat16 on Ampere+ GPUs (A100, L4), float16 on older (T4)
+  log_every: 10      # print progress every N frames (0 = quiet)
+
+data:
+  episodes_dir: data/raw/episodes
+  output_dir: data/teacher/vggt1b_w8   # one .npz per episode
+  overwrite: false                      # false = resume, skip finished episodes
