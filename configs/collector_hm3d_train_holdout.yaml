@@ -1,0 +1,63 @@
+collector:
+  seed: 42
+  output:
+    root_dir: data/raw/hm3d_train_holdout/episodes
+    rgb_format: png
+    depth_format: npy
+  sensors:
+    hfov: 90.0
+    camera_height: 1.5
+    rgb:
+      height: 480
+      width: 640
+      channels: 3
+      format: png
+    depth:
+      height: 480
+      width: 640
+      dtype: float32
+      units: meters
+      format: npy
+  student:
+    image_height: 336
+    image_width: 448
+    patch_size: 14
+    patch_grid_height: 24
+    patch_grid_width: 32
+    num_patch_tokens: 768
+  episodes:
+    per_scene: 5
+    min_geodesic_distance: 2.0
+    max_geodesic_distance: 10.0
+    goal_radius: 0.25
+    max_steps: 300
+    blocked_movement_threshold_m: 0.01
+    max_sampling_attempts: 100
+    max_episode_attempts: 20
+    save_rgb: true
+    save_depth: true
+    save_camera_pose: true
+    save_robot_pose: true
+    save_camera_intrinsics: true
+    save_expert_actions: true
+    save_episode_metadata: true
+  scenes:
+  - name: hm3d_00224-8m2Sk2sC3DR
+    path: data/scene_datasets/hm3d/train/00224-8m2Sk2sC3DR/8m2Sk2sC3DR.basis.glb
+  - name: hm3d_00276-HLBJGGyicLV
+    path: data/scene_datasets/hm3d/train/00276-HLBJGGyicLV/HLBJGGyicLV.basis.glb
+  - name: hm3d_00388-pcpn6mFqFCg
+    path: data/scene_datasets/hm3d/train/00388-pcpn6mFqFCg/pcpn6mFqFCg.basis.glb
+  - name: hm3d_00570-kyoZhaD9HuW
+    path: data/scene_datasets/hm3d/train/00570-kyoZhaD9HuW/kyoZhaD9HuW.basis.glb
+  - name: hm3d_00655-q33GehreMrX
+    path: data/scene_datasets/hm3d/train/00655-q33GehreMrX/q33GehreMrX.basis.glb
+  geometry:
+    coordinate_system: habitat
+    pose_representation: 4x4_matrix
+    translation_units: meters
+    depth_units: meters
+  manifest:
+    directory: data/manifests/hm3d_train_holdout
+    filename: manifest.json
+    split_strategy: scene_level

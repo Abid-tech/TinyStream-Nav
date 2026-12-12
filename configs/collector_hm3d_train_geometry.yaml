@@ -1,0 +1,243 @@
+collector:
+  seed: 42
+  output:
+    root_dir: data/raw/hm3d_train_geometry/episodes
+    rgb_format: png
+    depth_format: npy
+  sensors:
+    hfov: 90.0
+    camera_height: 1.5
+    rgb:
+      height: 480
+      width: 640
+      channels: 3
+      format: png
+    depth:
+      height: 480
+      width: 640
+      dtype: float32
+      units: meters
+      format: npy
+  student:
+    image_height: 336
+    image_width: 448
+    patch_size: 14
+    patch_grid_height: 24
+    patch_grid_width: 32
+    num_patch_tokens: 768
+  episodes:
+    per_scene: 5
+    min_geodesic_distance: 2.0
+    max_geodesic_distance: 10.0
+    goal_radius: 0.25
+    max_steps: 300
+    blocked_movement_threshold_m: 0.01
+    max_sampling_attempts: 100
+    max_episode_attempts: 20
+    save_rgb: true
+    save_depth: true
+    save_camera_pose: true
+    save_robot_pose: true
+    save_camera_intrinsics: true
+    save_expert_actions: true
+    save_episode_metadata: true
+  scenes:
+  - name: hm3d_00006-HkseAnWCgqk
+    path: data/scene_datasets/hm3d/train/00006-HkseAnWCgqk/HkseAnWCgqk.basis.glb
+  - name: hm3d_00025-ixTj1aTMup2
+    path: data/scene_datasets/hm3d/train/00025-ixTj1aTMup2/ixTj1aTMup2.basis.glb
+  - name: hm3d_00027-cVppJowrUqs
+    path: data/scene_datasets/hm3d/train/00027-cVppJowrUqs/cVppJowrUqs.basis.glb
+  - name: hm3d_00030-LPEMkRVudUm
+    path: data/scene_datasets/hm3d/train/00030-LPEMkRVudUm/LPEMkRVudUm.basis.glb
+  - name: hm3d_00032-jTTGECZYKRA
+    path: data/scene_datasets/hm3d/train/00032-jTTGECZYKRA/jTTGECZYKRA.basis.glb
+  - name: hm3d_00044-kuxpR2xHUBa
+    path: data/scene_datasets/hm3d/train/00044-kuxpR2xHUBa/kuxpR2xHUBa.basis.glb
+  - name: hm3d_00046-UQ5EhY5wve1
+    path: data/scene_datasets/hm3d/train/00046-UQ5EhY5wve1/UQ5EhY5wve1.basis.glb
+  - name: hm3d_00071-GCEb4nmNi7j
+    path: data/scene_datasets/hm3d/train/00071-GCEb4nmNi7j/GCEb4nmNi7j.basis.glb
+  - name: hm3d_00073-bCFcvb4zc3N
+    path: data/scene_datasets/hm3d/train/00073-bCFcvb4zc3N/bCFcvb4zc3N.basis.glb
+  - name: hm3d_00080-gPf8XzHACGn
+    path: data/scene_datasets/hm3d/train/00080-gPf8XzHACGn/gPf8XzHACGn.basis.glb
+  - name: hm3d_00081-5biL7VEkByM
+    path: data/scene_datasets/hm3d/train/00081-5biL7VEkByM/5biL7VEkByM.basis.glb
+  - name: hm3d_00089-Am8wmPcBmtN
+    path: data/scene_datasets/hm3d/train/00089-Am8wmPcBmtN/Am8wmPcBmtN.basis.glb
+  - name: hm3d_00094-WT4QWwXrMzs
+    path: data/scene_datasets/hm3d/train/00094-WT4QWwXrMzs/WT4QWwXrMzs.basis.glb
+  - name: hm3d_00095-HsYeeztxPG6
+    path: data/scene_datasets/hm3d/train/00095-HsYeeztxPG6/HsYeeztxPG6.basis.glb
+  - name: hm3d_00099-226REUyJh2K
+    path: data/scene_datasets/hm3d/train/00099-226REUyJh2K/226REUyJh2K.basis.glb
+  - name: hm3d_00103-gUqgeUmUagL
+    path: data/scene_datasets/hm3d/train/00103-gUqgeUmUagL/gUqgeUmUagL.basis.glb
+  - name: hm3d_00104-KJxdMPgweZG
+    path: data/scene_datasets/hm3d/train/00104-KJxdMPgweZG/KJxdMPgweZG.basis.glb
+  - name: hm3d_00114-Coer9RdivP7
+    path: data/scene_datasets/hm3d/train/00114-Coer9RdivP7/Coer9RdivP7.basis.glb
+  - name: hm3d_00127-EN7GiDgxdQ2
+    path: data/scene_datasets/hm3d/train/00127-EN7GiDgxdQ2/EN7GiDgxdQ2.basis.glb
+  - name: hm3d_00142-DwDDvGo9QdA
+    path: data/scene_datasets/hm3d/train/00142-DwDDvGo9QdA/DwDDvGo9QdA.basis.glb
+  - name: hm3d_00159-DfUQLukPMPc
+    path: data/scene_datasets/hm3d/train/00159-DfUQLukPMPc/DfUQLukPMPc.basis.glb
+  - name: hm3d_00163-uXh7Yr7x12L
+    path: data/scene_datasets/hm3d/train/00163-uXh7Yr7x12L/uXh7Yr7x12L.basis.glb
+  - name: hm3d_00166-RaYrxWt5pR1
+    path: data/scene_datasets/hm3d/train/00166-RaYrxWt5pR1/RaYrxWt5pR1.basis.glb
+  - name: hm3d_00167-yogvKWUrdnw
+    path: data/scene_datasets/hm3d/train/00167-yogvKWUrdnw/yogvKWUrdnw.basis.glb
+  - name: hm3d_00175-nW7z5USWzWo
+    path: data/scene_datasets/hm3d/train/00175-nW7z5USWzWo/nW7z5USWzWo.basis.glb
+  - name: hm3d_00196-3Y14etT7365
+    path: data/scene_datasets/hm3d/train/00196-3Y14etT7365/3Y14etT7365.basis.glb
+  - name: hm3d_00203-VoVGtfYrpuQ
+    path: data/scene_datasets/hm3d/train/00203-VoVGtfYrpuQ/VoVGtfYrpuQ.basis.glb
+  - name: hm3d_00214-WeyCwVzL53K
+    path: data/scene_datasets/hm3d/train/00214-WeyCwVzL53K/WeyCwVzL53K.basis.glb
+  - name: hm3d_00220-KAzjXJvZtR3
+    path: data/scene_datasets/hm3d/train/00220-KAzjXJvZtR3/KAzjXJvZtR3.basis.glb
+  - name: hm3d_00223-wQN24R38a9N
+    path: data/scene_datasets/hm3d/train/00223-wQN24R38a9N/wQN24R38a9N.basis.glb
+  - name: hm3d_00225-EbiLVt7CHc1
+    path: data/scene_datasets/hm3d/train/00225-EbiLVt7CHc1/EbiLVt7CHc1.basis.glb
+  - name: hm3d_00228-d5faFfQRphr
+    path: data/scene_datasets/hm3d/train/00228-d5faFfQRphr/d5faFfQRphr.basis.glb
+  - name: hm3d_00233-PuFu1zFVc4k
+    path: data/scene_datasets/hm3d/train/00233-PuFu1zFVc4k/PuFu1zFVc4k.basis.glb
+  - name: hm3d_00238-j6fHrce9pHR
+    path: data/scene_datasets/hm3d/train/00238-j6fHrce9pHR/j6fHrce9pHR.basis.glb
+  - name: hm3d_00250-U3oQjwTuMX8
+    path: data/scene_datasets/hm3d/train/00250-U3oQjwTuMX8/U3oQjwTuMX8.basis.glb
+  - name: hm3d_00270-bDTsgcSK5Qr
+    path: data/scene_datasets/hm3d/train/00270-bDTsgcSK5Qr/bDTsgcSK5Qr.basis.glb
+  - name: hm3d_00273-8DDKELpgD99
+    path: data/scene_datasets/hm3d/train/00273-8DDKELpgD99/8DDKELpgD99.basis.glb
+  - name: hm3d_00281-mj5sKX44BmS
+    path: data/scene_datasets/hm3d/train/00281-mj5sKX44BmS/mj5sKX44BmS.basis.glb
+  - name: hm3d_00284-4GfZ9TTZUwL
+    path: data/scene_datasets/hm3d/train/00284-4GfZ9TTZUwL/4GfZ9TTZUwL.basis.glb
+  - name: hm3d_00296-sLwz8nKD3wF
+    path: data/scene_datasets/hm3d/train/00296-sLwz8nKD3wF/sLwz8nKD3wF.basis.glb
+  - name: hm3d_00300-GcfUJ79xCZc
+    path: data/scene_datasets/hm3d/train/00300-GcfUJ79xCZc/GcfUJ79xCZc.basis.glb
+  - name: hm3d_00344-PaQrTquNd2v
+    path: data/scene_datasets/hm3d/train/00344-PaQrTquNd2v/PaQrTquNd2v.basis.glb
+  - name: hm3d_00348-37c5w29pYm3
+    path: data/scene_datasets/hm3d/train/00348-37c5w29pYm3/37c5w29pYm3.basis.glb
+  - name: hm3d_00352-zmZvNTCxMZE
+    path: data/scene_datasets/hm3d/train/00352-zmZvNTCxMZE/zmZvNTCxMZE.basis.glb
+  - name: hm3d_00363-DS3nSAaa3Nr
+    path: data/scene_datasets/hm3d/train/00363-DS3nSAaa3Nr/DS3nSAaa3Nr.basis.glb
+  - name: hm3d_00367-RHdkyzXFp1k
+    path: data/scene_datasets/hm3d/train/00367-RHdkyzXFp1k/RHdkyzXFp1k.basis.glb
+  - name: hm3d_00370-RcuYAHzrjK7
+    path: data/scene_datasets/hm3d/train/00370-RcuYAHzrjK7/RcuYAHzrjK7.basis.glb
+  - name: hm3d_00373-WPzCkWEorzk
+    path: data/scene_datasets/hm3d/train/00373-WPzCkWEorzk/WPzCkWEorzk.basis.glb
+  - name: hm3d_00379-58fkJMgLopt
+    path: data/scene_datasets/hm3d/train/00379-58fkJMgLopt/58fkJMgLopt.basis.glb
+  - name: hm3d_00387-6vJMULqvYe8
+    path: data/scene_datasets/hm3d/train/00387-6vJMULqvYe8/6vJMULqvYe8.basis.glb
+  - name: hm3d_00389-d6bYiL1d9Fh
+    path: data/scene_datasets/hm3d/train/00389-d6bYiL1d9Fh/d6bYiL1d9Fh.basis.glb
+  - name: hm3d_00429-UZ5rYGiwQgW
+    path: data/scene_datasets/hm3d/train/00429-UZ5rYGiwQgW/UZ5rYGiwQgW.basis.glb
+  - name: hm3d_00432-vCfHLVSyL21
+    path: data/scene_datasets/hm3d/train/00432-vCfHLVSyL21/vCfHLVSyL21.basis.glb
+  - name: hm3d_00459-Ze6tkhg7Wvc
+    path: data/scene_datasets/hm3d/train/00459-Ze6tkhg7Wvc/Ze6tkhg7Wvc.basis.glb
+  - name: hm3d_00464-NfkadBDgBJV
+    path: data/scene_datasets/hm3d/train/00464-NfkadBDgBJV/NfkadBDgBJV.basis.glb
+  - name: hm3d_00470-udze1CSof5C
+    path: data/scene_datasets/hm3d/train/00470-udze1CSof5C/udze1CSof5C.basis.glb
+  - name: hm3d_00473-xccdSFAEPau
+    path: data/scene_datasets/hm3d/train/00473-xccdSFAEPau/xccdSFAEPau.basis.glb
+  - name: hm3d_00517-jG9pucmJVBZ
+    path: data/scene_datasets/hm3d/train/00517-jG9pucmJVBZ/jG9pucmJVBZ.basis.glb
+  - name: hm3d_00546-nS8T59Aw3sf
+    path: data/scene_datasets/hm3d/train/00546-nS8T59Aw3sf/nS8T59Aw3sf.basis.glb
+  - name: hm3d_00549-TQSiMZJawkS
+    path: data/scene_datasets/hm3d/train/00549-TQSiMZJawkS/TQSiMZJawkS.basis.glb
+  - name: hm3d_00558-NieWWMV6tE4
+    path: data/scene_datasets/hm3d/train/00558-NieWWMV6tE4/NieWWMV6tE4.basis.glb
+  - name: hm3d_00565-xc2kFoo9nbw
+    path: data/scene_datasets/hm3d/train/00565-xc2kFoo9nbw/xc2kFoo9nbw.basis.glb
+  - name: hm3d_00574-bXu6SSWkJY8
+    path: data/scene_datasets/hm3d/train/00574-bXu6SSWkJY8/bXu6SSWkJY8.basis.glb
+  - name: hm3d_00591-JptJPosx1Z6
+    path: data/scene_datasets/hm3d/train/00591-JptJPosx1Z6/JptJPosx1Z6.basis.glb
+  - name: hm3d_00603-Xfhi9GYbhqD
+    path: data/scene_datasets/hm3d/train/00603-Xfhi9GYbhqD/Xfhi9GYbhqD.basis.glb
+  - name: hm3d_00604-W4r5JssudHR
+    path: data/scene_datasets/hm3d/train/00604-W4r5JssudHR/W4r5JssudHR.basis.glb
+  - name: hm3d_00616-zhzot8MvSjF
+    path: data/scene_datasets/hm3d/train/00616-zhzot8MvSjF/zhzot8MvSjF.basis.glb
+  - name: hm3d_00618-T4G9hTR5WSv
+    path: data/scene_datasets/hm3d/train/00618-T4G9hTR5WSv/T4G9hTR5WSv.basis.glb
+  - name: hm3d_00623-g7sKCMRfgUS
+    path: data/scene_datasets/hm3d/train/00623-g7sKCMRfgUS/g7sKCMRfgUS.basis.glb
+  - name: hm3d_00633-dDyovSFuViJ
+    path: data/scene_datasets/hm3d/train/00633-dDyovSFuViJ/dDyovSFuViJ.basis.glb
+  - name: hm3d_00643-ggNAcMh8JPT
+    path: data/scene_datasets/hm3d/train/00643-ggNAcMh8JPT/ggNAcMh8JPT.basis.glb
+  - name: hm3d_00650-AqGu9nUng3L
+    path: data/scene_datasets/hm3d/train/00650-AqGu9nUng3L/AqGu9nUng3L.basis.glb
+  - name: hm3d_00654-VZy9kKQJcUF
+    path: data/scene_datasets/hm3d/train/00654-VZy9kKQJcUF/VZy9kKQJcUF.basis.glb
+  - name: hm3d_00663-1Rg1SS1dRpG
+    path: data/scene_datasets/hm3d/train/00663-1Rg1SS1dRpG/1Rg1SS1dRpG.basis.glb
+  - name: hm3d_00665-NBuk4gePdJm
+    path: data/scene_datasets/hm3d/train/00665-NBuk4gePdJm/NBuk4gePdJm.basis.glb
+  - name: hm3d_00677-CnU5RD6PB3E
+    path: data/scene_datasets/hm3d/train/00677-CnU5RD6PB3E/CnU5RD6PB3E.basis.glb
+  - name: hm3d_00686-LU4A39yR8gc
+    path: data/scene_datasets/hm3d/train/00686-LU4A39yR8gc/LU4A39yR8gc.basis.glb
+  - name: hm3d_00692-APXAdV48nKT
+    path: data/scene_datasets/hm3d/train/00692-APXAdV48nKT/APXAdV48nKT.basis.glb
+  - name: hm3d_00699-gyK27yu7CP4
+    path: data/scene_datasets/hm3d/train/00699-gyK27yu7CP4/gyK27yu7CP4.basis.glb
+  - name: hm3d_00714-Nf3aGQTDAA1
+    path: data/scene_datasets/hm3d/train/00714-Nf3aGQTDAA1/Nf3aGQTDAA1.basis.glb
+  - name: hm3d_00718-ASKXmHbw68X
+    path: data/scene_datasets/hm3d/train/00718-ASKXmHbw68X/ASKXmHbw68X.basis.glb
+  - name: hm3d_00721-YGc1h9nNrJP
+    path: data/scene_datasets/hm3d/train/00721-YGc1h9nNrJP/YGc1h9nNrJP.basis.glb
+  - name: hm3d_00722-EU6QPFpqdoU
+    path: data/scene_datasets/hm3d/train/00722-EU6QPFpqdoU/EU6QPFpqdoU.basis.glb
+  - name: hm3d_00733-GtM3JtRvvvR
+    path: data/scene_datasets/hm3d/train/00733-GtM3JtRvvvR/GtM3JtRvvvR.basis.glb
+  - name: hm3d_00753-hTTnuAeSN6d
+    path: data/scene_datasets/hm3d/train/00753-hTTnuAeSN6d/hTTnuAeSN6d.basis.glb
+  - name: hm3d_00754-EqZacbtdApE
+    path: data/scene_datasets/hm3d/train/00754-EqZacbtdApE/EqZacbtdApE.basis.glb
+  - name: hm3d_00758-HfMobPm86Xn
+    path: data/scene_datasets/hm3d/train/00758-HfMobPm86Xn/HfMobPm86Xn.basis.glb
+  - name: hm3d_00759-8iCxzGNmp4g
+    path: data/scene_datasets/hm3d/train/00759-8iCxzGNmp4g/8iCxzGNmp4g.basis.glb
+  - name: hm3d_00765-AuGMayXVFkc
+    path: data/scene_datasets/hm3d/train/00765-AuGMayXVFkc/AuGMayXVFkc.basis.glb
+  - name: hm3d_00779-3YSDRj9kTU7
+    path: data/scene_datasets/hm3d/train/00779-3YSDRj9kTU7/3YSDRj9kTU7.basis.glb
+  - name: hm3d_00784-pYGGNqSbHp1
+    path: data/scene_datasets/hm3d/train/00784-pYGGNqSbHp1/pYGGNqSbHp1.basis.glb
+  - name: hm3d_00787-S9M7ybC5ZHu
+    path: data/scene_datasets/hm3d/train/00787-S9M7ybC5ZHu/S9M7ybC5ZHu.basis.glb
+  - name: hm3d_00790-qQgcM8T4hiD
+    path: data/scene_datasets/hm3d/train/00790-qQgcM8T4hiD/qQgcM8T4hiD.basis.glb
+  - name: hm3d_00794-WRphMcFxfhe
+    path: data/scene_datasets/hm3d/train/00794-WRphMcFxfhe/WRphMcFxfhe.basis.glb
+  - name: hm3d_00796-m49MsVC7BwA
+    path: data/scene_datasets/hm3d/train/00796-m49MsVC7BwA/m49MsVC7BwA.basis.glb
+  geometry:
+    coordinate_system: habitat
+    pose_representation: 4x4_matrix
+    translation_units: meters
+    depth_units: meters
+  manifest:
+    directory: data/manifests/hm3d_train_geometry
+    filename: manifest.json
+    split_strategy: scene_level

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "report_name": "TinyStream-Nav Phase 1A dataset validation summary",
+  "scope": {
+    "geometry_dataset": "HM3D v0.2 rendered RGB-D geometry collection",
+    "pointnav_dataset": "HM3D v0.2 PointNav episode definitions",
+    "note": "This report consolidates the audit results reported during the collection workflow. It is not a newly executed audit."
+  },
+  "pointnav": {
+    "result": "passed",
+    "scenes_checked": 190,
+    "episodes_checked": 99750,
+    "errors_reported": 0,
+    "splits": {
+      "train": {
+        "scenes": 95,
+        "episodes_per_scene": 1000,
+        "episodes": 95000,
+        "complete": true
+      },
+      "validation": {
+        "scenes": 5,
+        "episodes_per_scene": 50,
+        "episodes": 250,
+        "complete": true
+      },
+      "test": {
+        "scenes": 90,
+        "episodes_per_scene": 50,
+        "episodes": 4500,
+        "complete": true
+      },
+      "development_excluded": {
+        "scenes": 10,
+        "episodes": 0
+      }
+    },
+    "checks_reported_passed": [
+      "compressed dataset files decompressed successfully",
+      "expected per-scene episode counts",
+      "episode IDs unique within each scene file",
+      "start and goal positions finite and correctly shaped",
+      "scene assignments consistent with the master scene split manifest",
+      "compressed-file SHA-256 checksums matched per-scene metadata"
+    ],
+    "scene_reference_audit": {
+      "scene_files_checked": 190,
+      "absolute_scene_references": 0,
+      "mixed_scene_references": 0,
+      "result": "passed"
+    },
+    "generation_settings": {
+      "python": "3.9.23",
+      "habitat_sim": "0.3.3",
+      "habitat_lab": "0.3.3",
+      "numpy": "1.26.4",
+      "base_seed": 42,
+      "minimum_geodesic_distance_m": 1.0,
+      "maximum_geodesic_distance_m": 30.0,
+      "minimum_geodesic_to_euclidean_ratio": 1.1,
+      "retries_per_target": 50,
+      "shortest_path_trajectories_enabled": false,
+      "format": "gzip-compressed Habitat-Lab PointNav JSON"
+    }
+  },
+  "geometry": {
+    "result": "individual split collection validations passed",
+    "total_scenes": 190,
+    "total_episodes": 950,
+    "total_rgbd_frames": 44636,
+    "total_expert_actions": 43686,
+    "splits": {
+      "train": {
+        "scenes": 95,
+        "episodes": 475,
+        "rgbd_frames": 22162,
+        "expert_actions": 21687,
+        "reported_validation": "passed"
+      },
+      "validation_holdout": {
+        "scenes": 5,
+        "episodes": 25,
+        "rgbd_frames": 1373,
+        "expert_actions": 1348,
+        "reported_validation": "passed"
+      },
+      "test": {
+        "scenes": 90,
+        "episodes": 450,
+        "rgbd_frames": 21101,
+        "expert_actions": 20651,
+        "reported_validation": "passed"
+      }
+    },
+    "checks_reported_passed": [
+      "RGB/depth alignment",
+      "RGB dimensions and depth data type",
+      "pose and camera intrinsics structure",
+      "action alignment",
+      "goal completion",
+      "manifest consistency",
+      "scene split consistency"
+    ],
+    "note": "The three geometry splits were validated independently. A separate combined geometry re-audit was not reported."
+  },
+  "important_limitations": [
+    "PointNav data contains episode definitions only; shortest-path trajectories were disabled.",
+    "PointNav generation benchmarking did not measure expert replay or RGB-D observation collection.",
+    "Geometry expert actions belong to the geometry collection and are separate from PointNav shortest_paths."
+  ],
+  "test_split_policy": "Reserve geometry and PointNav test splits for final evaluation; do not use them for training, tuning, or model selection.",
+  "evidence": "Values and pass statuses in this report are transcribed from the terminal outputs shared during the project workflow."
+}

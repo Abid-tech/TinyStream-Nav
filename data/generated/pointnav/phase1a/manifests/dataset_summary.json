@@ -1,0 +1,53 @@
+{
+  "all_splits_complete": true,
+  "dataset": "HM3D PointNav",
+  "excluded_scenes": 10,
+  "schema_version": 1,
+  "settings": {
+    "base_seed": 42,
+    "episodes_per_scene": {
+      "test": 50,
+      "train": 1000,
+      "validation": 50
+    },
+    "generation_parameters": {
+      "closest_dist_limit": 1.0,
+      "furthest_dist_limit": 30.0,
+      "geodesic_to_euclid_min_ratio": 1.1,
+      "is_gen_shortest_path": false,
+      "number_retries_per_target": 50
+    },
+    "habitat_sim_version": "0.3.3"
+  },
+  "splits": {
+    "test": {
+      "complete": true,
+      "completed_episodes": 4500,
+      "completed_scenes": 90,
+      "compressed_size_bytes": 428831,
+      "episodes_per_scene": 50,
+      "expected_scenes": 90,
+      "target_episodes": 4500
+    },
+    "train": {
+      "complete": true,
+      "completed_episodes": 95000,
+      "completed_scenes": 95,
+      "compressed_size_bytes": 8161072,
+      "episodes_per_scene": 1000,
+      "expected_scenes": 95,
+      "target_episodes": 95000
+    },
+    "validation": {
+      "complete": true,
+      "completed_episodes": 250,
+      "completed_scenes": 5,
+      "compressed_size_bytes": 24203,
+      "episodes_per_scene": 50,
+      "expected_scenes": 5,
+      "target_episodes": 250
+    }
+  },
+  "total_completed_episodes": 99750,
+  "total_compressed_size_bytes": 8614106
+}
