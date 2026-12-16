@@ -1,0 +1,828 @@
+{
+  "schema_version": 1,
+  "dataset": "HM3D",
+  "dataset_version": "v0.2",
+  "random_seed": 42,
+  "selection_policy": "100 official train scenes selected: 95 geometry training, 5 validation holdout. Official val scenes used for testing, excluding 10 minival development scenes.",
+  "source_scene_counts": {
+    "train": 800,
+    "val": 100,
+    "minival": 10
+  },
+  "assignments": {
+    "geometry_train": [
+      {
+        "scene_id": "00006-HkseAnWCgqk",
+        "scene_path": "data/scene_datasets/hm3d/train/00006-HkseAnWCgqk/HkseAnWCgqk.basis.glb"
+      },
+      {
+        "scene_id": "00025-ixTj1aTMup2",
+        "scene_path": "data/scene_datasets/hm3d/train/00025-ixTj1aTMup2/ixTj1aTMup2.basis.glb"
+      },
+      {
+        "scene_id": "00027-cVppJowrUqs",
+        "scene_path": "data/scene_datasets/hm3d/train/00027-cVppJowrUqs/cVppJowrUqs.basis.glb"
+      },
+      {
+        "scene_id": "00030-LPEMkRVudUm",
+        "scene_path": "data/scene_datasets/hm3d/train/00030-LPEMkRVudUm/LPEMkRVudUm.basis.glb"
+      },
+      {
+        "scene_id": "00032-jTTGECZYKRA",
+        "scene_path": "data/scene_datasets/hm3d/train/00032-jTTGECZYKRA/jTTGECZYKRA.basis.glb"
+      },
+      {
+        "scene_id": "00044-kuxpR2xHUBa",
+        "scene_path": "data/scene_datasets/hm3d/train/00044-kuxpR2xHUBa/kuxpR2xHUBa.basis.glb"
+      },
+      {
+        "scene_id": "00046-UQ5EhY5wve1",
+        "scene_path": "data/scene_datasets/hm3d/train/00046-UQ5EhY5wve1/UQ5EhY5wve1.basis.glb"
+      },
+      {
+        "scene_id": "00071-GCEb4nmNi7j",
+        "scene_path": "data/scene_datasets/hm3d/train/00071-GCEb4nmNi7j/GCEb4nmNi7j.basis.glb"
+      },
+      {
+        "scene_id": "00073-bCFcvb4zc3N",
+        "scene_path": "data/scene_datasets/hm3d/train/00073-bCFcvb4zc3N/bCFcvb4zc3N.basis.glb"
+      },
+      {
+        "scene_id": "00080-gPf8XzHACGn",
+        "scene_path": "data/scene_datasets/hm3d/train/00080-gPf8XzHACGn/gPf8XzHACGn.basis.glb"
+      },
+      {
+        "scene_id": "00081-5biL7VEkByM",
+        "scene_path": "data/scene_datasets/hm3d/train/00081-5biL7VEkByM/5biL7VEkByM.basis.glb"
+      },
+      {
+        "scene_id": "00089-Am8wmPcBmtN",
+        "scene_path": "data/scene_datasets/hm3d/train/00089-Am8wmPcBmtN/Am8wmPcBmtN.basis.glb"
+      },
+      {
+        "scene_id": "00094-WT4QWwXrMzs",
+        "scene_path": "data/scene_datasets/hm3d/train/00094-WT4QWwXrMzs/WT4QWwXrMzs.basis.glb"
+      },
+      {
+        "scene_id": "00095-HsYeeztxPG6",
+        "scene_path": "data/scene_datasets/hm3d/train/00095-HsYeeztxPG6/HsYeeztxPG6.basis.glb"
+      },
+      {
+        "scene_id": "00099-226REUyJh2K",
+        "scene_path": "data/scene_datasets/hm3d/train/00099-226REUyJh2K/226REUyJh2K.basis.glb"
+      },
+      {
+        "scene_id": "00103-gUqgeUmUagL",
+        "scene_path": "data/scene_datasets/hm3d/train/00103-gUqgeUmUagL/gUqgeUmUagL.basis.glb"
+      },
+      {
+        "scene_id": "00104-KJxdMPgweZG",
+        "scene_path": "data/scene_datasets/hm3d/train/00104-KJxdMPgweZG/KJxdMPgweZG.basis.glb"
+      },
+      {
+        "scene_id": "00114-Coer9RdivP7",
+        "scene_path": "data/scene_datasets/hm3d/train/00114-Coer9RdivP7/Coer9RdivP7.basis.glb"
+      },
+      {
+        "scene_id": "00127-EN7GiDgxdQ2",
+        "scene_path": "data/scene_datasets/hm3d/train/00127-EN7GiDgxdQ2/EN7GiDgxdQ2.basis.glb"
+      },
+      {
+        "scene_id": "00142-DwDDvGo9QdA",
+        "scene_path": "data/scene_datasets/hm3d/train/00142-DwDDvGo9QdA/DwDDvGo9QdA.basis.glb"
+      },
+      {
+        "scene_id": "00159-DfUQLukPMPc",
+        "scene_path": "data/scene_datasets/hm3d/train/00159-DfUQLukPMPc/DfUQLukPMPc.basis.glb"
+      },
+      {
+        "scene_id": "00163-uXh7Yr7x12L",
+        "scene_path": "data/scene_datasets/hm3d/train/00163-uXh7Yr7x12L/uXh7Yr7x12L.basis.glb"
+      },
+      {
+        "scene_id": "00166-RaYrxWt5pR1",
+        "scene_path": "data/scene_datasets/hm3d/train/00166-RaYrxWt5pR1/RaYrxWt5pR1.basis.glb"
+      },
+      {
+        "scene_id": "00167-yogvKWUrdnw",
+        "scene_path": "data/scene_datasets/hm3d/train/00167-yogvKWUrdnw/yogvKWUrdnw.basis.glb"
+      },
+      {
+        "scene_id": "00175-nW7z5USWzWo",
+        "scene_path": "data/scene_datasets/hm3d/train/00175-nW7z5USWzWo/nW7z5USWzWo.basis.glb"
+      },
+      {
+        "scene_id": "00196-3Y14etT7365",
+        "scene_path": "data/scene_datasets/hm3d/train/00196-3Y14etT7365/3Y14etT7365.basis.glb"
+      },
+      {
+        "scene_id": "00203-VoVGtfYrpuQ",
+        "scene_path": "data/scene_datasets/hm3d/train/00203-VoVGtfYrpuQ/VoVGtfYrpuQ.basis.glb"
+      },
+      {
+        "scene_id": "00214-WeyCwVzL53K",
+        "scene_path": "data/scene_datasets/hm3d/train/00214-WeyCwVzL53K/WeyCwVzL53K.basis.glb"
+      },
+      {
+        "scene_id": "00220-KAzjXJvZtR3",
+        "scene_path": "data/scene_datasets/hm3d/train/00220-KAzjXJvZtR3/KAzjXJvZtR3.basis.glb"
+      },
+      {
+        "scene_id": "00223-wQN24R38a9N",
+        "scene_path": "data/scene_datasets/hm3d/train/00223-wQN24R38a9N/wQN24R38a9N.basis.glb"
+      },
+      {
+        "scene_id": "00225-EbiLVt7CHc1",
+        "scene_path": "data/scene_datasets/hm3d/train/00225-EbiLVt7CHc1/EbiLVt7CHc1.basis.glb"
+      },
+      {
+        "scene_id": "00228-d5faFfQRphr",
+        "scene_path": "data/scene_datasets/hm3d/train/00228-d5faFfQRphr/d5faFfQRphr.basis.glb"
+      },
+      {
+        "scene_id": "00233-PuFu1zFVc4k",
+        "scene_path": "data/scene_datasets/hm3d/train/00233-PuFu1zFVc4k/PuFu1zFVc4k.basis.glb"
+      },
+      {
+        "scene_id": "00238-j6fHrce9pHR",
+        "scene_path": "data/scene_datasets/hm3d/train/00238-j6fHrce9pHR/j6fHrce9pHR.basis.glb"
+      },
+      {
+        "scene_id": "00250-U3oQjwTuMX8",
+        "scene_path": "data/scene_datasets/hm3d/train/00250-U3oQjwTuMX8/U3oQjwTuMX8.basis.glb"
+      },
+      {
+        "scene_id": "00270-bDTsgcSK5Qr",
+        "scene_path": "data/scene_datasets/hm3d/train/00270-bDTsgcSK5Qr/bDTsgcSK5Qr.basis.glb"
+      },
+      {
+        "scene_id": "00273-8DDKELpgD99",
+        "scene_path": "data/scene_datasets/hm3d/train/00273-8DDKELpgD99/8DDKELpgD99.basis.glb"
+      },
+      {
+        "scene_id": "00281-mj5sKX44BmS",
+        "scene_path": "data/scene_datasets/hm3d/train/00281-mj5sKX44BmS/mj5sKX44BmS.basis.glb"
+      },
+      {
+        "scene_id": "00284-4GfZ9TTZUwL",
+        "scene_path": "data/scene_datasets/hm3d/train/00284-4GfZ9TTZUwL/4GfZ9TTZUwL.basis.glb"
+      },
+      {
+        "scene_id": "00296-sLwz8nKD3wF",
+        "scene_path": "data/scene_datasets/hm3d/train/00296-sLwz8nKD3wF/sLwz8nKD3wF.basis.glb"
+      },
+      {
+        "scene_id": "00300-GcfUJ79xCZc",
+        "scene_path": "data/scene_datasets/hm3d/train/00300-GcfUJ79xCZc/GcfUJ79xCZc.basis.glb"
+      },
+      {
+        "scene_id": "00344-PaQrTquNd2v",
+        "scene_path": "data/scene_datasets/hm3d/train/00344-PaQrTquNd2v/PaQrTquNd2v.basis.glb"
+      },
+      {
+        "scene_id": "00348-37c5w29pYm3",
+        "scene_path": "data/scene_datasets/hm3d/train/00348-37c5w29pYm3/37c5w29pYm3.basis.glb"
+      },
+      {
+        "scene_id": "00352-zmZvNTCxMZE",
+        "scene_path": "data/scene_datasets/hm3d/train/00352-zmZvNTCxMZE/zmZvNTCxMZE.basis.glb"
+      },
+      {
+        "scene_id": "00363-DS3nSAaa3Nr",
+        "scene_path": "data/scene_datasets/hm3d/train/00363-DS3nSAaa3Nr/DS3nSAaa3Nr.basis.glb"
+      },
+      {
+        "scene_id": "00367-RHdkyzXFp1k",
+        "scene_path": "data/scene_datasets/hm3d/train/00367-RHdkyzXFp1k/RHdkyzXFp1k.basis.glb"
+      },
+      {
+        "scene_id": "00370-RcuYAHzrjK7",
+        "scene_path": "data/scene_datasets/hm3d/train/00370-RcuYAHzrjK7/RcuYAHzrjK7.basis.glb"
+      },
+      {
+        "scene_id": "00373-WPzCkWEorzk",
+        "scene_path": "data/scene_datasets/hm3d/train/00373-WPzCkWEorzk/WPzCkWEorzk.basis.glb"
+      },
+      {
+        "scene_id": "00379-58fkJMgLopt",
+        "scene_path": "data/scene_datasets/hm3d/train/00379-58fkJMgLopt/58fkJMgLopt.basis.glb"
+      },
+      {
+        "scene_id": "00387-6vJMULqvYe8",
+        "scene_path": "data/scene_datasets/hm3d/train/00387-6vJMULqvYe8/6vJMULqvYe8.basis.glb"
+      },
+      {
+        "scene_id": "00389-d6bYiL1d9Fh",
+        "scene_path": "data/scene_datasets/hm3d/train/00389-d6bYiL1d9Fh/d6bYiL1d9Fh.basis.glb"
+      },
+      {
+        "scene_id": "00429-UZ5rYGiwQgW",
+        "scene_path": "data/scene_datasets/hm3d/train/00429-UZ5rYGiwQgW/UZ5rYGiwQgW.basis.glb"
+      },
+      {
+        "scene_id": "00432-vCfHLVSyL21",
+        "scene_path": "data/scene_datasets/hm3d/train/00432-vCfHLVSyL21/vCfHLVSyL21.basis.glb"
+      },
+      {
+        "scene_id": "00459-Ze6tkhg7Wvc",
+        "scene_path": "data/scene_datasets/hm3d/train/00459-Ze6tkhg7Wvc/Ze6tkhg7Wvc.basis.glb"
+      },
+      {
+        "scene_id": "00464-NfkadBDgBJV",
+        "scene_path": "data/scene_datasets/hm3d/train/00464-NfkadBDgBJV/NfkadBDgBJV.basis.glb"
+      },
+      {
+        "scene_id": "00470-udze1CSof5C",
+        "scene_path": "data/scene_datasets/hm3d/train/00470-udze1CSof5C/udze1CSof5C.basis.glb"
+      },
+      {
+        "scene_id": "00473-xccdSFAEPau",
+        "scene_path": "data/scene_datasets/hm3d/train/00473-xccdSFAEPau/xccdSFAEPau.basis.glb"
+      },
+      {
+        "scene_id": "00517-jG9pucmJVBZ",
+        "scene_path": "data/scene_datasets/hm3d/train/00517-jG9pucmJVBZ/jG9pucmJVBZ.basis.glb"
+      },
+      {
+        "scene_id": "00546-nS8T59Aw3sf",
+        "scene_path": "data/scene_datasets/hm3d/train/00546-nS8T59Aw3sf/nS8T59Aw3sf.basis.glb"
+      },
+      {
+        "scene_id": "00549-TQSiMZJawkS",
+        "scene_path": "data/scene_datasets/hm3d/train/00549-TQSiMZJawkS/TQSiMZJawkS.basis.glb"
+      },
+      {
+        "scene_id": "00558-NieWWMV6tE4",
+        "scene_path": "data/scene_datasets/hm3d/train/00558-NieWWMV6tE4/NieWWMV6tE4.basis.glb"
+      },
+      {
+        "scene_id": "00565-xc2kFoo9nbw",
+        "scene_path": "data/scene_datasets/hm3d/train/00565-xc2kFoo9nbw/xc2kFoo9nbw.basis.glb"
+      },
+      {
+        "scene_id": "00574-bXu6SSWkJY8",
+        "scene_path": "data/scene_datasets/hm3d/train/00574-bXu6SSWkJY8/bXu6SSWkJY8.basis.glb"
+      },
+      {
+        "scene_id": "00591-JptJPosx1Z6",
+        "scene_path": "data/scene_datasets/hm3d/train/00591-JptJPosx1Z6/JptJPosx1Z6.basis.glb"
+      },
+      {
+        "scene_id": "00603-Xfhi9GYbhqD",
+        "scene_path": "data/scene_datasets/hm3d/train/00603-Xfhi9GYbhqD/Xfhi9GYbhqD.basis.glb"
+      },
+      {
+        "scene_id": "00604-W4r5JssudHR",
+        "scene_path": "data/scene_datasets/hm3d/train/00604-W4r5JssudHR/W4r5JssudHR.basis.glb"
+      },
+      {
+        "scene_id": "00616-zhzot8MvSjF",
+        "scene_path": "data/scene_datasets/hm3d/train/00616-zhzot8MvSjF/zhzot8MvSjF.basis.glb"
+      },
+      {
+        "scene_id": "00618-T4G9hTR5WSv",
+        "scene_path": "data/scene_datasets/hm3d/train/00618-T4G9hTR5WSv/T4G9hTR5WSv.basis.glb"
+      },
+      {
+        "scene_id": "00623-g7sKCMRfgUS",
+        "scene_path": "data/scene_datasets/hm3d/train/00623-g7sKCMRfgUS/g7sKCMRfgUS.basis.glb"
+      },
+      {
+        "scene_id": "00633-dDyovSFuViJ",
+        "scene_path": "data/scene_datasets/hm3d/train/00633-dDyovSFuViJ/dDyovSFuViJ.basis.glb"
+      },
+      {
+        "scene_id": "00643-ggNAcMh8JPT",
+        "scene_path": "data/scene_datasets/hm3d/train/00643-ggNAcMh8JPT/ggNAcMh8JPT.basis.glb"
+      },
+      {
+        "scene_id": "00650-AqGu9nUng3L",
+        "scene_path": "data/scene_datasets/hm3d/train/00650-AqGu9nUng3L/AqGu9nUng3L.basis.glb"
+      },
+      {
+        "scene_id": "00654-VZy9kKQJcUF",
+        "scene_path": "data/scene_datasets/hm3d/train/00654-VZy9kKQJcUF/VZy9kKQJcUF.basis.glb"
+      },
+      {
+        "scene_id": "00663-1Rg1SS1dRpG",
+        "scene_path": "data/scene_datasets/hm3d/train/00663-1Rg1SS1dRpG/1Rg1SS1dRpG.basis.glb"
+      },
+      {
+        "scene_id": "00665-NBuk4gePdJm",
+        "scene_path": "data/scene_datasets/hm3d/train/00665-NBuk4gePdJm/NBuk4gePdJm.basis.glb"
+      },
+      {
+        "scene_id": "00677-CnU5RD6PB3E",
+        "scene_path": "data/scene_datasets/hm3d/train/00677-CnU5RD6PB3E/CnU5RD6PB3E.basis.glb"
+      },
+      {
+        "scene_id": "00686-LU4A39yR8gc",
+        "scene_path": "data/scene_datasets/hm3d/train/00686-LU4A39yR8gc/LU4A39yR8gc.basis.glb"
+      },
+      {
+        "scene_id": "00692-APXAdV48nKT",
+        "scene_path": "data/scene_datasets/hm3d/train/00692-APXAdV48nKT/APXAdV48nKT.basis.glb"
+      },
+      {
+        "scene_id": "00699-gyK27yu7CP4",
+        "scene_path": "data/scene_datasets/hm3d/train/00699-gyK27yu7CP4/gyK27yu7CP4.basis.glb"
+      },
+      {
+        "scene_id": "00714-Nf3aGQTDAA1",
+        "scene_path": "data/scene_datasets/hm3d/train/00714-Nf3aGQTDAA1/Nf3aGQTDAA1.basis.glb"
+      },
+      {
+        "scene_id": "00718-ASKXmHbw68X",
+        "scene_path": "data/scene_datasets/hm3d/train/00718-ASKXmHbw68X/ASKXmHbw68X.basis.glb"
+      },
+      {
+        "scene_id": "00721-YGc1h9nNrJP",
+        "scene_path": "data/scene_datasets/hm3d/train/00721-YGc1h9nNrJP/YGc1h9nNrJP.basis.glb"
+      },
+      {
+        "scene_id": "00722-EU6QPFpqdoU",
+        "scene_path": "data/scene_datasets/hm3d/train/00722-EU6QPFpqdoU/EU6QPFpqdoU.basis.glb"
+      },
+      {
+        "scene_id": "00733-GtM3JtRvvvR",
+        "scene_path": "data/scene_datasets/hm3d/train/00733-GtM3JtRvvvR/GtM3JtRvvvR.basis.glb"
+      },
+      {
+        "scene_id": "00753-hTTnuAeSN6d",
+        "scene_path": "data/scene_datasets/hm3d/train/00753-hTTnuAeSN6d/hTTnuAeSN6d.basis.glb"
+      },
+      {
+        "scene_id": "00754-EqZacbtdApE",
+        "scene_path": "data/scene_datasets/hm3d/train/00754-EqZacbtdApE/EqZacbtdApE.basis.glb"
+      },
+      {
+        "scene_id": "00758-HfMobPm86Xn",
+        "scene_path": "data/scene_datasets/hm3d/train/00758-HfMobPm86Xn/HfMobPm86Xn.basis.glb"
+      },
+      {
+        "scene_id": "00759-8iCxzGNmp4g",
+        "scene_path": "data/scene_datasets/hm3d/train/00759-8iCxzGNmp4g/8iCxzGNmp4g.basis.glb"
+      },
+      {
+        "scene_id": "00765-AuGMayXVFkc",
+        "scene_path": "data/scene_datasets/hm3d/train/00765-AuGMayXVFkc/AuGMayXVFkc.basis.glb"
+      },
+      {
+        "scene_id": "00779-3YSDRj9kTU7",
+        "scene_path": "data/scene_datasets/hm3d/train/00779-3YSDRj9kTU7/3YSDRj9kTU7.basis.glb"
+      },
+      {
+        "scene_id": "00784-pYGGNqSbHp1",
+        "scene_path": "data/scene_datasets/hm3d/train/00784-pYGGNqSbHp1/pYGGNqSbHp1.basis.glb"
+      },
+      {
+        "scene_id": "00787-S9M7ybC5ZHu",
+        "scene_path": "data/scene_datasets/hm3d/train/00787-S9M7ybC5ZHu/S9M7ybC5ZHu.basis.glb"
+      },
+      {
+        "scene_id": "00790-qQgcM8T4hiD",
+        "scene_path": "data/scene_datasets/hm3d/train/00790-qQgcM8T4hiD/qQgcM8T4hiD.basis.glb"
+      },
+      {
+        "scene_id": "00794-WRphMcFxfhe",
+        "scene_path": "data/scene_datasets/hm3d/train/00794-WRphMcFxfhe/WRphMcFxfhe.basis.glb"
+      },
+      {
+        "scene_id": "00796-m49MsVC7BwA",
+        "scene_path": "data/scene_datasets/hm3d/train/00796-m49MsVC7BwA/m49MsVC7BwA.basis.glb"
+      }
+    ],
+    "geometry_validation_holdout": [
+      {
+        "scene_id": "00224-8m2Sk2sC3DR",
+        "scene_path": "data/scene_datasets/hm3d/train/00224-8m2Sk2sC3DR/8m2Sk2sC3DR.basis.glb"
+      },
+      {
+        "scene_id": "00276-HLBJGGyicLV",
+        "scene_path": "data/scene_datasets/hm3d/train/00276-HLBJGGyicLV/HLBJGGyicLV.basis.glb"
+      },
+      {
+        "scene_id": "00388-pcpn6mFqFCg",
+        "scene_path": "data/scene_datasets/hm3d/train/00388-pcpn6mFqFCg/pcpn6mFqFCg.basis.glb"
+      },
+      {
+        "scene_id": "00570-kyoZhaD9HuW",
+        "scene_path": "data/scene_datasets/hm3d/train/00570-kyoZhaD9HuW/kyoZhaD9HuW.basis.glb"
+      },
+      {
+        "scene_id": "00655-q33GehreMrX",
+        "scene_path": "data/scene_datasets/hm3d/train/00655-q33GehreMrX/q33GehreMrX.basis.glb"
+      }
+    ],
+    "geometry_test": [
+      {
+        "scene_id": "00810-CrMo8WxCyVb",
+        "scene_path": "data/scene_datasets/hm3d/val/00810-CrMo8WxCyVb/CrMo8WxCyVb.basis.glb"
+      },
+      {
+        "scene_id": "00811-7UrtFsADwob",
+        "scene_path": "data/scene_datasets/hm3d/val/00811-7UrtFsADwob/7UrtFsADwob.basis.glb"
+      },
+      {
+        "scene_id": "00812-mma8eWq3nNQ",
+        "scene_path": "data/scene_datasets/hm3d/val/00812-mma8eWq3nNQ/mma8eWq3nNQ.basis.glb"
+      },
+      {
+        "scene_id": "00813-svBbv1Pavdk",
+        "scene_path": "data/scene_datasets/hm3d/val/00813-svBbv1Pavdk/svBbv1Pavdk.basis.glb"
+      },
+      {
+        "scene_id": "00814-p53SfW6mjZe",
+        "scene_path": "data/scene_datasets/hm3d/val/00814-p53SfW6mjZe/p53SfW6mjZe.basis.glb"
+      },
+      {
+        "scene_id": "00815-h1zeeAwLh9Z",
+        "scene_path": "data/scene_datasets/hm3d/val/00815-h1zeeAwLh9Z/h1zeeAwLh9Z.basis.glb"
+      },
+      {
+        "scene_id": "00816-q3hn1WQ12rz",
+        "scene_path": "data/scene_datasets/hm3d/val/00816-q3hn1WQ12rz/q3hn1WQ12rz.basis.glb"
+      },
+      {
+        "scene_id": "00817-X4qjx5vquwH",
+        "scene_path": "data/scene_datasets/hm3d/val/00817-X4qjx5vquwH/X4qjx5vquwH.basis.glb"
+      },
+      {
+        "scene_id": "00818-rJhMRvNn4DS",
+        "scene_path": "data/scene_datasets/hm3d/val/00818-rJhMRvNn4DS/rJhMRvNn4DS.basis.glb"
+      },
+      {
+        "scene_id": "00819-6D36GQHuP8H",
+        "scene_path": "data/scene_datasets/hm3d/val/00819-6D36GQHuP8H/6D36GQHuP8H.basis.glb"
+      },
+      {
+        "scene_id": "00820-mL8ThkuaVTM",
+        "scene_path": "data/scene_datasets/hm3d/val/00820-mL8ThkuaVTM/mL8ThkuaVTM.basis.glb"
+      },
+      {
+        "scene_id": "00821-eF36g7L6Z9M",
+        "scene_path": "data/scene_datasets/hm3d/val/00821-eF36g7L6Z9M/eF36g7L6Z9M.basis.glb"
+      },
+      {
+        "scene_id": "00822-nrA1tAA17Yp",
+        "scene_path": "data/scene_datasets/hm3d/val/00822-nrA1tAA17Yp/nrA1tAA17Yp.basis.glb"
+      },
+      {
+        "scene_id": "00823-7MXmsvcQjpJ",
+        "scene_path": "data/scene_datasets/hm3d/val/00823-7MXmsvcQjpJ/7MXmsvcQjpJ.basis.glb"
+      },
+      {
+        "scene_id": "00824-Dd4bFSTQ8gi",
+        "scene_path": "data/scene_datasets/hm3d/val/00824-Dd4bFSTQ8gi/Dd4bFSTQ8gi.basis.glb"
+      },
+      {
+        "scene_id": "00825-jgPBycuV1Jq",
+        "scene_path": "data/scene_datasets/hm3d/val/00825-jgPBycuV1Jq/jgPBycuV1Jq.basis.glb"
+      },
+      {
+        "scene_id": "00826-BFRyYbPCCPE",
+        "scene_path": "data/scene_datasets/hm3d/val/00826-BFRyYbPCCPE/BFRyYbPCCPE.basis.glb"
+      },
+      {
+        "scene_id": "00827-BAbdmeyTvMZ",
+        "scene_path": "data/scene_datasets/hm3d/val/00827-BAbdmeyTvMZ/BAbdmeyTvMZ.basis.glb"
+      },
+      {
+        "scene_id": "00828-X7gTkoDHViv",
+        "scene_path": "data/scene_datasets/hm3d/val/00828-X7gTkoDHViv/X7gTkoDHViv.basis.glb"
+      },
+      {
+        "scene_id": "00829-QaLdnwvtxbs",
+        "scene_path": "data/scene_datasets/hm3d/val/00829-QaLdnwvtxbs/QaLdnwvtxbs.basis.glb"
+      },
+      {
+        "scene_id": "00830-5jp3fCRSRjc",
+        "scene_path": "data/scene_datasets/hm3d/val/00830-5jp3fCRSRjc/5jp3fCRSRjc.basis.glb"
+      },
+      {
+        "scene_id": "00831-yr17PDCnDDW",
+        "scene_path": "data/scene_datasets/hm3d/val/00831-yr17PDCnDDW/yr17PDCnDDW.basis.glb"
+      },
+      {
+        "scene_id": "00832-qyAac8rV8Zk",
+        "scene_path": "data/scene_datasets/hm3d/val/00832-qyAac8rV8Zk/qyAac8rV8Zk.basis.glb"
+      },
+      {
+        "scene_id": "00833-dHwjuKfkRUR",
+        "scene_path": "data/scene_datasets/hm3d/val/00833-dHwjuKfkRUR/dHwjuKfkRUR.basis.glb"
+      },
+      {
+        "scene_id": "00834-AWUFxHEyV3T",
+        "scene_path": "data/scene_datasets/hm3d/val/00834-AWUFxHEyV3T/AWUFxHEyV3T.basis.glb"
+      },
+      {
+        "scene_id": "00835-q3zU7Yy5E5s",
+        "scene_path": "data/scene_datasets/hm3d/val/00835-q3zU7Yy5E5s/q3zU7Yy5E5s.basis.glb"
+      },
+      {
+        "scene_id": "00836-7GAhQPFzMot",
+        "scene_path": "data/scene_datasets/hm3d/val/00836-7GAhQPFzMot/7GAhQPFzMot.basis.glb"
+      },
+      {
+        "scene_id": "00837-vBMLrTe4uLA",
+        "scene_path": "data/scene_datasets/hm3d/val/00837-vBMLrTe4uLA/vBMLrTe4uLA.basis.glb"
+      },
+      {
+        "scene_id": "00838-kJJyRFXVpx2",
+        "scene_path": "data/scene_datasets/hm3d/val/00838-kJJyRFXVpx2/kJJyRFXVpx2.basis.glb"
+      },
+      {
+        "scene_id": "00839-zt1RVoi7PcG",
+        "scene_path": "data/scene_datasets/hm3d/val/00839-zt1RVoi7PcG/zt1RVoi7PcG.basis.glb"
+      },
+      {
+        "scene_id": "00840-z9YwN9M8FpG",
+        "scene_path": "data/scene_datasets/hm3d/val/00840-z9YwN9M8FpG/z9YwN9M8FpG.basis.glb"
+      },
+      {
+        "scene_id": "00841-SByzJLxpRGn",
+        "scene_path": "data/scene_datasets/hm3d/val/00841-SByzJLxpRGn/SByzJLxpRGn.basis.glb"
+      },
+      {
+        "scene_id": "00842-hkr2MGpHD6B",
+        "scene_path": "data/scene_datasets/hm3d/val/00842-hkr2MGpHD6B/hkr2MGpHD6B.basis.glb"
+      },
+      {
+        "scene_id": "00843-DYehNKdT76V",
+        "scene_path": "data/scene_datasets/hm3d/val/00843-DYehNKdT76V/DYehNKdT76V.basis.glb"
+      },
+      {
+        "scene_id": "00844-q5QZSEeHe5g",
+        "scene_path": "data/scene_datasets/hm3d/val/00844-q5QZSEeHe5g/q5QZSEeHe5g.basis.glb"
+      },
+      {
+        "scene_id": "00845-c3WKCnkEdha",
+        "scene_path": "data/scene_datasets/hm3d/val/00845-c3WKCnkEdha/c3WKCnkEdha.basis.glb"
+      },
+      {
+        "scene_id": "00846-LNg5mXe1BDj",
+        "scene_path": "data/scene_datasets/hm3d/val/00846-LNg5mXe1BDj/LNg5mXe1BDj.basis.glb"
+      },
+      {
+        "scene_id": "00847-bCPU9suPUw9",
+        "scene_path": "data/scene_datasets/hm3d/val/00847-bCPU9suPUw9/bCPU9suPUw9.basis.glb"
+      },
+      {
+        "scene_id": "00848-ziup5kvtCCR",
+        "scene_path": "data/scene_datasets/hm3d/val/00848-ziup5kvtCCR/ziup5kvtCCR.basis.glb"
+      },
+      {
+        "scene_id": "00849-a8BtkwhxdRV",
+        "scene_path": "data/scene_datasets/hm3d/val/00849-a8BtkwhxdRV/a8BtkwhxdRV.basis.glb"
+      },
+      {
+        "scene_id": "00850-W7k2QWzBrFY",
+        "scene_path": "data/scene_datasets/hm3d/val/00850-W7k2QWzBrFY/W7k2QWzBrFY.basis.glb"
+      },
+      {
+        "scene_id": "00851-YRUkbU5xsYj",
+        "scene_path": "data/scene_datasets/hm3d/val/00851-YRUkbU5xsYj/YRUkbU5xsYj.basis.glb"
+      },
+      {
+        "scene_id": "00852-T6nG3E2Uui9",
+        "scene_path": "data/scene_datasets/hm3d/val/00852-T6nG3E2Uui9/T6nG3E2Uui9.basis.glb"
+      },
+      {
+        "scene_id": "00853-5cdEh9F2hJL",
+        "scene_path": "data/scene_datasets/hm3d/val/00853-5cdEh9F2hJL/5cdEh9F2hJL.basis.glb"
+      },
+      {
+        "scene_id": "00854-SiKqEZx7Ejt",
+        "scene_path": "data/scene_datasets/hm3d/val/00854-SiKqEZx7Ejt/SiKqEZx7Ejt.basis.glb"
+      },
+      {
+        "scene_id": "00855-c5eTyR3Rxyh",
+        "scene_path": "data/scene_datasets/hm3d/val/00855-c5eTyR3Rxyh/c5eTyR3Rxyh.basis.glb"
+      },
+      {
+        "scene_id": "00856-FnSn2KSrALj",
+        "scene_path": "data/scene_datasets/hm3d/val/00856-FnSn2KSrALj/FnSn2KSrALj.basis.glb"
+      },
+      {
+        "scene_id": "00857-L53DsRRk4Ch",
+        "scene_path": "data/scene_datasets/hm3d/val/00857-L53DsRRk4Ch/L53DsRRk4Ch.basis.glb"
+      },
+      {
+        "scene_id": "00858-cYkrGrCg2kB",
+        "scene_path": "data/scene_datasets/hm3d/val/00858-cYkrGrCg2kB/cYkrGrCg2kB.basis.glb"
+      },
+      {
+        "scene_id": "00859-3t8DB4Uzvkt",
+        "scene_path": "data/scene_datasets/hm3d/val/00859-3t8DB4Uzvkt/3t8DB4Uzvkt.basis.glb"
+      },
+      {
+        "scene_id": "00860-RJaJt8UjXav",
+        "scene_path": "data/scene_datasets/hm3d/val/00860-RJaJt8UjXav/RJaJt8UjXav.basis.glb"
+      },
+      {
+        "scene_id": "00861-GLAQ4DNUx5U",
+        "scene_path": "data/scene_datasets/hm3d/val/00861-GLAQ4DNUx5U/GLAQ4DNUx5U.basis.glb"
+      },
+      {
+        "scene_id": "00862-LT9Jq6dN3Ea",
+        "scene_path": "data/scene_datasets/hm3d/val/00862-LT9Jq6dN3Ea/LT9Jq6dN3Ea.basis.glb"
+      },
+      {
+        "scene_id": "00863-b28CWbpQvor",
+        "scene_path": "data/scene_datasets/hm3d/val/00863-b28CWbpQvor/b28CWbpQvor.basis.glb"
+      },
+      {
+        "scene_id": "00864-QHhQZWdMpGJ",
+        "scene_path": "data/scene_datasets/hm3d/val/00864-QHhQZWdMpGJ/QHhQZWdMpGJ.basis.glb"
+      },
+      {
+        "scene_id": "00865-fsQtJ8t3nTf",
+        "scene_path": "data/scene_datasets/hm3d/val/00865-fsQtJ8t3nTf/fsQtJ8t3nTf.basis.glb"
+      },
+      {
+        "scene_id": "00866-XNeHsjL6nBB",
+        "scene_path": "data/scene_datasets/hm3d/val/00866-XNeHsjL6nBB/XNeHsjL6nBB.basis.glb"
+      },
+      {
+        "scene_id": "00867-uLz9jNga3kC",
+        "scene_path": "data/scene_datasets/hm3d/val/00867-uLz9jNga3kC/uLz9jNga3kC.basis.glb"
+      },
+      {
+        "scene_id": "00868-vd3HHTEpmyA",
+        "scene_path": "data/scene_datasets/hm3d/val/00868-vd3HHTEpmyA/vd3HHTEpmyA.basis.glb"
+      },
+      {
+        "scene_id": "00869-MHPLjHsuG27",
+        "scene_path": "data/scene_datasets/hm3d/val/00869-MHPLjHsuG27/MHPLjHsuG27.basis.glb"
+      },
+      {
+        "scene_id": "00870-AYpsNQsWncn",
+        "scene_path": "data/scene_datasets/hm3d/val/00870-AYpsNQsWncn/AYpsNQsWncn.basis.glb"
+      },
+      {
+        "scene_id": "00871-VBzV5z6i1WS",
+        "scene_path": "data/scene_datasets/hm3d/val/00871-VBzV5z6i1WS/VBzV5z6i1WS.basis.glb"
+      },
+      {
+        "scene_id": "00872-F7EAMsdDASd",
+        "scene_path": "data/scene_datasets/hm3d/val/00872-F7EAMsdDASd/F7EAMsdDASd.basis.glb"
+      },
+      {
+        "scene_id": "00873-bxsVRursffK",
+        "scene_path": "data/scene_datasets/hm3d/val/00873-bxsVRursffK/bxsVRursffK.basis.glb"
+      },
+      {
+        "scene_id": "00874-uSKXQ5fFg6u",
+        "scene_path": "data/scene_datasets/hm3d/val/00874-uSKXQ5fFg6u/uSKXQ5fFg6u.basis.glb"
+      },
+      {
+        "scene_id": "00875-66seV3BWPoX",
+        "scene_path": "data/scene_datasets/hm3d/val/00875-66seV3BWPoX/66seV3BWPoX.basis.glb"
+      },
+      {
+        "scene_id": "00876-mv2HUxq3B53",
+        "scene_path": "data/scene_datasets/hm3d/val/00876-mv2HUxq3B53/mv2HUxq3B53.basis.glb"
+      },
+      {
+        "scene_id": "00877-4ok3usBNeis",
+        "scene_path": "data/scene_datasets/hm3d/val/00877-4ok3usBNeis/4ok3usBNeis.basis.glb"
+      },
+      {
+        "scene_id": "00878-XB4GS9ShBRE",
+        "scene_path": "data/scene_datasets/hm3d/val/00878-XB4GS9ShBRE/XB4GS9ShBRE.basis.glb"
+      },
+      {
+        "scene_id": "00879-7Ukhou1GxYi",
+        "scene_path": "data/scene_datasets/hm3d/val/00879-7Ukhou1GxYi/7Ukhou1GxYi.basis.glb"
+      },
+      {
+        "scene_id": "00880-Nfvxx8J5NCo",
+        "scene_path": "data/scene_datasets/hm3d/val/00880-Nfvxx8J5NCo/Nfvxx8J5NCo.basis.glb"
+      },
+      {
+        "scene_id": "00881-u1bkiGRVyu9",
+        "scene_path": "data/scene_datasets/hm3d/val/00881-u1bkiGRVyu9/u1bkiGRVyu9.basis.glb"
+      },
+      {
+        "scene_id": "00882-rXXL6twQiWc",
+        "scene_path": "data/scene_datasets/hm3d/val/00882-rXXL6twQiWc/rXXL6twQiWc.basis.glb"
+      },
+      {
+        "scene_id": "00883-u8ug2rtNARf",
+        "scene_path": "data/scene_datasets/hm3d/val/00883-u8ug2rtNARf/u8ug2rtNARf.basis.glb"
+      },
+      {
+        "scene_id": "00884-XMHNu9rRQ1y",
+        "scene_path": "data/scene_datasets/hm3d/val/00884-XMHNu9rRQ1y/XMHNu9rRQ1y.basis.glb"
+      },
+      {
+        "scene_id": "00885-dVW2D7TDctW",
+        "scene_path": "data/scene_datasets/hm3d/val/00885-dVW2D7TDctW/dVW2D7TDctW.basis.glb"
+      },
+      {
+        "scene_id": "00886-TPhiubUHKcP",
+        "scene_path": "data/scene_datasets/hm3d/val/00886-TPhiubUHKcP/TPhiubUHKcP.basis.glb"
+      },
+      {
+        "scene_id": "00887-hyFzGGJCSYs",
+        "scene_path": "data/scene_datasets/hm3d/val/00887-hyFzGGJCSYs/hyFzGGJCSYs.basis.glb"
+      },
+      {
+        "scene_id": "00888-hDBqLgydy1n",
+        "scene_path": "data/scene_datasets/hm3d/val/00888-hDBqLgydy1n/hDBqLgydy1n.basis.glb"
+      },
+      {
+        "scene_id": "00889-HMkoS756sz6",
+        "scene_path": "data/scene_datasets/hm3d/val/00889-HMkoS756sz6/HMkoS756sz6.basis.glb"
+      },
+      {
+        "scene_id": "00890-6s7QHgap2fW",
+        "scene_path": "data/scene_datasets/hm3d/val/00890-6s7QHgap2fW/6s7QHgap2fW.basis.glb"
+      },
+      {
+        "scene_id": "00891-cvZr5TUy5C5",
+        "scene_path": "data/scene_datasets/hm3d/val/00891-cvZr5TUy5C5/cvZr5TUy5C5.basis.glb"
+      },
+      {
+        "scene_id": "00892-bzCsHPLDztK",
+        "scene_path": "data/scene_datasets/hm3d/val/00892-bzCsHPLDztK/bzCsHPLDztK.basis.glb"
+      },
+      {
+        "scene_id": "00893-yZME6UR9dUN",
+        "scene_path": "data/scene_datasets/hm3d/val/00893-yZME6UR9dUN/yZME6UR9dUN.basis.glb"
+      },
+      {
+        "scene_id": "00894-HY1NcmCgn3n",
+        "scene_path": "data/scene_datasets/hm3d/val/00894-HY1NcmCgn3n/HY1NcmCgn3n.basis.glb"
+      },
+      {
+        "scene_id": "00895-auFeVz9Go4m",
+        "scene_path": "data/scene_datasets/hm3d/val/00895-auFeVz9Go4m/auFeVz9Go4m.basis.glb"
+      },
+      {
+        "scene_id": "00896-5hGmubEE6ZF",
+        "scene_path": "data/scene_datasets/hm3d/val/00896-5hGmubEE6ZF/5hGmubEE6ZF.basis.glb"
+      },
+      {
+        "scene_id": "00897-LEFTm3JecaC",
+        "scene_path": "data/scene_datasets/hm3d/val/00897-LEFTm3JecaC/LEFTm3JecaC.basis.glb"
+      },
+      {
+        "scene_id": "00898-8CRYizAb6yd",
+        "scene_path": "data/scene_datasets/hm3d/val/00898-8CRYizAb6yd/8CRYizAb6yd.basis.glb"
+      },
+      {
+        "scene_id": "00899-58NLZxWBSpk",
+        "scene_path": "data/scene_datasets/hm3d/val/00899-58NLZxWBSpk/58NLZxWBSpk.basis.glb"
+      }
+    ],
+    "development_excluded": [
+      {
+        "scene_id": "00800-TEEsavR23oF",
+        "scene_path": "data/scene_datasets/hm3d/minival/00800-TEEsavR23oF/TEEsavR23oF.basis.glb"
+      },
+      {
+        "scene_id": "00801-HaxA7YrQdEC",
+        "scene_path": "data/scene_datasets/hm3d/minival/00801-HaxA7YrQdEC/HaxA7YrQdEC.basis.glb"
+      },
+      {
+        "scene_id": "00802-wcojb4TFT35",
+        "scene_path": "data/scene_datasets/hm3d/minival/00802-wcojb4TFT35/wcojb4TFT35.basis.glb"
+      },
+      {
+        "scene_id": "00803-k1cupFYWXJ6",
+        "scene_path": "data/scene_datasets/hm3d/minival/00803-k1cupFYWXJ6/k1cupFYWXJ6.basis.glb"
+      },
+      {
+        "scene_id": "00804-BHXhpBwSMLh",
+        "scene_path": "data/scene_datasets/hm3d/minival/00804-BHXhpBwSMLh/BHXhpBwSMLh.basis.glb"
+      },
+      {
+        "scene_id": "00805-SUHsP6z2gcJ",
+        "scene_path": "data/scene_datasets/hm3d/minival/00805-SUHsP6z2gcJ/SUHsP6z2gcJ.basis.glb"
+      },
+      {
+        "scene_id": "00806-tQ5s4ShP627",
+        "scene_path": "data/scene_datasets/hm3d/minival/00806-tQ5s4ShP627/tQ5s4ShP627.basis.glb"
+      },
+      {
+        "scene_id": "00807-rsggHU7g7dh",
+        "scene_path": "data/scene_datasets/hm3d/minival/00807-rsggHU7g7dh/rsggHU7g7dh.basis.glb"
+      },
+      {
+        "scene_id": "00808-y9hTuugGdiq",
+        "scene_path": "data/scene_datasets/hm3d/minival/00808-y9hTuugGdiq/y9hTuugGdiq.basis.glb"
+      },
+      {
+        "scene_id": "00809-Qpor2mEya8F",
+        "scene_path": "data/scene_datasets/hm3d/minival/00809-Qpor2mEya8F/Qpor2mEya8F.basis.glb"
+      }
+    ]
+  },
+  "assignment_counts": {
+    "geometry_train": 95,
+    "geometry_validation_holdout": 5,
+    "geometry_test": 90,
+    "development_excluded": 10
+  }
+}

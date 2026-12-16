@@ -1,0 +1,81 @@
+# Habitat-Sim RGB-D episode collection configuration for TinyStream-Nav.
+# Run collection from the repository root with:
+#   python -m data.episode_collector --config configs/collector.yaml
+
+collector:
+  seed: 42
+
+  # Each completed episode is written beneath this directory.
+  output:
+    root_dir: "data/raw/episodes"
+    rgb_format: "png"
+    depth_format: "npy"
+
+  # Habitat-Sim sensor configuration. RGB and depth are synchronized.
+  sensors:
+    hfov: 90.0
+    camera_height: 1.5
+
+    rgb:
+      height: 480
+      width: 640
+      channels: 3
+      format: "png"
+
+    depth:
+      height: 480
+      width: 640
+      dtype: "float32"
+      units: "meters"
+      format: "npy"
+
+  # Student model input configuration. Raw captures remain 640x480;
+  # preprocessing will resize/crop them to 448x336 for DINOv2 ViT-S/14.
+  student:
+    image_height: 336
+    image_width: 448
+    patch_size: 14
+    patch_grid_height: 24
+    patch_grid_width: 32
+    num_patch_tokens: 768
+
+  # Five successful episodes per scene = 15 episodes for the three scenes below.
+  episodes:
+    per_scene: 5
+    min_geodesic_distance: 2.0
+    max_geodesic_distance: 10.0
+    goal_radius: 0.25
+    max_steps: 300
+    blocked_movement_threshold_m: 0.01
+    max_sampling_attempts: 100
+    max_episode_attempts: 20
+    save_rgb: true
+    save_depth: true
+    save_camera_pose: true
+    save_robot_pose: true
+    save_camera_intrinsics: true
+    save_expert_actions: true
+    save_episode_metadata: true
+
+  # Existing local Habitat test scenes.
+  scenes:
+    - name: "apartment_1"
+      path: "data/raw/test/habitat_test_scenes/apartment_1.glb"
+    - name: "skokloster-castle"
+      path: "data/raw/test/habitat_test_scenes/skokloster-castle.glb"
+    - name: "van-gogh-room"
+      path: "data/raw/test/habitat_test_scenes/van-gogh-room.glb"
+
+  # Coordinate and geometry conventions.
+  geometry:
+    coordinate_system: "habitat"
+    pose_representation: "4x4_matrix"
+    translation_units: "meters"
+    depth_units: "meters"
+
+  # One manifest for all collected episodes. Split labels are intentionally
+  # left unassigned until a scene-level split can be made with enough scenes.
+  manifest:
+    directory: "data/manifests"
+    filename: "sample_manifest.json"
+    split_strategy: "scene_level"

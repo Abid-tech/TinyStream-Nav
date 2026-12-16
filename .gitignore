@@ -222,10 +222,8 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# ==========================================
-# TinyStream-Nav project-specific exclusions
-# ==========================================
-
+# ===================================# TinyStream-Nav project-specific exclusions
+# ===================================
 # Local environment and secrets
 .env.*
 !.env.example
@@ -270,3 +268,13 @@ tests/sample_images/
 # Habitat datasets: store separately (Google Drive / Hugging Face)
 /data/versioned_data/
 /data/scene_datasets/
+
+# Generated VGGT teacher cache
+/data/teacher/
+
+# Local development environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Generated VGGT teacher cache
