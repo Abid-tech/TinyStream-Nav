@@ -270,3 +270,12 @@ tests/sample_images/
 # Habitat datasets: store separately (Google Drive / Hugging Face)
 /data/versioned_data/
 /data/scene_datasets/
+
+# Phase 1B/1C: VGGT teacher cache
+/data/teacher/
+
+# Local development environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

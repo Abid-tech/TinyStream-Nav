@@ -1,4 +1,5 @@
-# Teacher model configuration for TinyStream-Nav
+# TinyStream-Nav VGGT teacher configuration
+# Combines Phase 1A model settings with Phase 1B teacher generation settings.
 
 teacher:
   name: "VGGT"
@@ -8,6 +9,13 @@ teacher:
   source:
     repository: "facebookresearch/vggt"
     pretrained_weights: "checkpoints/vggt"
+
+  # Phase 1B checkpoint and inference settings
+  checkpoint: "facebook/VGGT-1B"
+  window: 8
+  device: "cuda"
+  dtype: "auto"
+  log_every: 10
 
   # Prediction settings
   predictions:
@@ -29,3 +37,8 @@ teacher:
     depth: true
     camera_pose: true
     point_map: true
+
+data:
+  episodes_dir: "data/raw/episodes"
+  output_dir: "data/teacher/vggt1b_w8"
+  overwrite: false
