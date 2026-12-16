@@ -1,0 +1,23 @@
+{
+  "train": [
+    "episode_000003",
+    "episode_000004",
+    "episode_000006",
+    "episode_000007",
+    "episode_000008",
+    "episode_000009",
+    "episode_000010",
+    "episode_000013",
+    "episode_000014",
+    "episode_000015"
+  ],
+  "validation": [
+    "episode_000005",
+    "episode_000012"
+  ],
+  "test": [
+    "episode_000001",
+    "episode_000002",
+    "episode_000011"
+  ]
+}
