@@ -24,7 +24,7 @@ def test_rectangular_rgb_tensor_specs():
 
 
 def test_contract_version():
-    assert C.CONTRACT_VERSION == "0.2.0"
+    assert C.CONTRACT_VERSION == "0.3.0"
 
 
 def test_random_sample_is_valid():

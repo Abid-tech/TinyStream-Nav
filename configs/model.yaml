@@ -2,28 +2,30 @@
 
 model:
   name: "tinystream_nav"
-  architecture: "evggt"
-  pretrained: false
 
-  # Input configuration
   input:
-    image_height: 480
-    image_width: 640
+    image_height: 336
+    image_width: 448
     channels: 3
 
-  # Streaming configuration
-  streaming:
-    enabled: true
-    chunk_size: 4
-    memory_efficient: true
-
-  # Model dimensions
   encoder:
-    feature_dim: 256
-    num_layers: 6
-    num_heads: 8
+    backbone: "facebook/dinov2-small"
+    pretrained: true
+    freeze_backbone: true
+    patch_size: 14
+    feature_dim: 256        # after the 384 -> 256 projection
 
-  # Output configuration
+  geometry_transformer:
+    num_layers: 4           # self-attention over [memory + patch tokens]
+    num_heads: 8
+    hidden_dim: 256
+    mlp_ratio: 4.0
+
+  memory:
+    type: "fixed_token"     # or "gru" (num_tokens: 1) or "none"
+    num_tokens: 64          # 8x8 image regions
+    feature_dim: 256
+
   outputs:
     depth: true
     camera_pose: true

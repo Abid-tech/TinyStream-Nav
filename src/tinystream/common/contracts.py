@@ -28,7 +28,7 @@ from typing import Dict, Mapping, Optional, Tuple, Union
 
 import torch
 
-CONTRACT_VERSION = "0.2.0"
+CONTRACT_VERSION = "0.3.0"
 
 # ---------------------------------------------------------------------------
 # 1. Sizes
@@ -296,7 +296,7 @@ def check_output_values(out: Mapping, atol: float = 1e-3) -> None:
     if not bool(((norms - 1.0).abs() < atol).all()):
         raise ContractError("translation_direction is not unit length")
     R = out["rotation"]
-    eye = torch.eye(3, dtype=R.dtype)
+    eye = torch.eye(3, dtype=R.dtype, device=R.device)
     orth_err = (R.transpose(-1, -2) @ R - eye).abs().amax()
     if float(orth_err) > atol:
         raise ContractError(f"rotation is not orthonormal (max error {float(orth_err):.2e})")
