@@ -7,8 +7,24 @@ from tinystream.common import contracts as C
 
 
 def test_sizes_are_consistent():
-    assert C.IMAGE_SIZE % C.PATCH_SIZE == 0
-    assert C.NUM_PATCHES == (C.IMAGE_SIZE // C.PATCH_SIZE) ** 2
+    assert C.IMAGE_HEIGHT == 336
+    assert C.IMAGE_WIDTH == 448
+
+    assert C.IMAGE_HEIGHT % C.PATCH_SIZE == 0
+    assert C.IMAGE_WIDTH % C.PATCH_SIZE == 0
+
+    assert C.NUM_PATCHES_HEIGHT == 24
+    assert C.NUM_PATCHES_WIDTH == 32
+    assert C.NUM_PATCHES == 768
+
+
+def test_rectangular_rgb_tensor_specs():
+    assert C.SAMPLE_SPEC["rgb"].shape == ("T", 3, 336, 448)
+    assert C.STEP_INPUT_SPEC["rgb"].shape == ("B", 3, 336, 448)
+
+
+def test_contract_version():
+    assert C.CONTRACT_VERSION == "0.2.0"
 
 
 def test_random_sample_is_valid():

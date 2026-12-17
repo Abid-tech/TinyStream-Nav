@@ -18,6 +18,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "preprocessing"]
+pythonpath = [".","src"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]

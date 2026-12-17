@@ -28,19 +28,20 @@ from typing import Dict, Mapping, Optional, Tuple, Union
 
 import torch
 
-CONTRACT_VERSION = "0.1.0"
+CONTRACT_VERSION = "0.2.0"
 
 # ---------------------------------------------------------------------------
 # 1. Sizes
 # ---------------------------------------------------------------------------
 
-# DINOv2 uses 14x14 patches. 256 is NOT divisible by 14, so the spec's 256
-# input is replaced by 224 (16 x 16 = 256 patch tokens). 252 (18 x 18 = 324
-# tokens) is the other option; change it here only, everything else reads it.
+# Student RGB input: 448x336, preserving the dataset's 4:3 aspect ratio.
+# DINOv2 ViT-S/14 produces a 32x24 patch grid (768 visual tokens).
 PATCH_SIZE = 14
-IMAGE_SIZE = 224
-NUM_PATCHES_PER_SIDE = IMAGE_SIZE // PATCH_SIZE
-NUM_PATCHES = NUM_PATCHES_PER_SIDE ** 2
+IMAGE_HEIGHT = 336
+IMAGE_WIDTH = 448
+NUM_PATCHES_HEIGHT = IMAGE_HEIGHT // PATCH_SIZE
+NUM_PATCHES_WIDTH = IMAGE_WIDTH // PATCH_SIZE
+NUM_PATCHES = NUM_PATCHES_HEIGHT * NUM_PATCHES_WIDTH
 
 DEPTH_SIZE = 64          # depth maps (GT, teacher, prediction) are 64 x 64
 MEMORY_TOKENS = 64       # K, initial value, tune after profiling
@@ -50,7 +51,8 @@ MEMORY_DIM = 256         # D, initial value, tune after profiling
 # translation direction is undefined. Habitat's default forward step is 0.25 m.
 MIN_TRANSLATION_M = 0.01
 
-assert IMAGE_SIZE % PATCH_SIZE == 0, "IMAGE_SIZE must be divisible by PATCH_SIZE"
+assert IMAGE_HEIGHT % PATCH_SIZE == 0, "IMAGE_HEIGHT must be divisible by PATCH_SIZE"
+assert IMAGE_WIDTH % PATCH_SIZE == 0, "IMAGE_WIDTH must be divisible by PATCH_SIZE"
 
 # ImageNet statistics. Datasets store RGB in [0, 1]; the encoder applies this
 # normalization internally, so training and inference can never disagree.
@@ -124,7 +126,7 @@ class TensorSpec:
 # One training sample = one sequence of T consecutive frames from ONE episode.
 # Pose arrays are indexed by pair: index i describes frames (i, i+1).
 SAMPLE_SPEC: Dict[str, TensorSpec] = {
-    "rgb": TensorSpec(("T", 3, IMAGE_SIZE, IMAGE_SIZE), torch.float32,
+    "rgb": TensorSpec(("T", 3, IMAGE_HEIGHT, IMAGE_WIDTH), torch.float32,
                       "RGB in [0, 1]"),
     "depth_metric": TensorSpec(("T", 1, DEPTH_SIZE, DEPTH_SIZE), torch.float32,
                                "Habitat z-depth in metres, 0 where invalid"),
@@ -151,7 +153,7 @@ SAMPLE_SPEC: Dict[str, TensorSpec] = {
     "dir_mask": TensorSpec(("T-1",), torch.bool,
                            "True if magnitude >= MIN_TRANSLATION_M (direction defined)"),
     "camera_intrinsics": TensorSpec(("T", 3, 3), torch.float32,
-                                    "K for the IMAGE_SIZE image (rescale for depth)"),
+                                    "K for the IMAGE_WIDTH x IMAGE_HEIGHT RGB image (rescale for depth)"),
     "frame_indices": TensorSpec(("T",), torch.int64,
                                 "Frame index inside the episode"),
     "pair_indices": TensorSpec(("T-1", 2), torch.int64,
@@ -167,12 +169,12 @@ SAMPLE_META_KEYS = (
     "teacher_checkpoint",    # e.g. "facebook/VGGT-1B"
     "teacher_window",        # int, past-only window length W
     "original_resolution",   # (H, W) rendered by Habitat
-    "processed_resolution",  # (IMAGE_SIZE, IMAGE_SIZE)
+    "processed_resolution",  # (IMAGE_HEIGHT, IMAGE_WIDTH)
 )
 
 # Model: one streaming step.
 STEP_INPUT_SPEC: Dict[str, TensorSpec] = {
-    "rgb": TensorSpec(("B", 3, IMAGE_SIZE, IMAGE_SIZE), torch.float32, "current frame"),
+    "rgb": TensorSpec(("B", 3, IMAGE_HEIGHT, IMAGE_WIDTH), torch.float32, "current frame"),
     "memory": TensorSpec(("B", "K", "D"), torch.float32,
                          "previous memory; pass None at episode start"),
 }
@@ -317,11 +319,11 @@ def random_sample(T: int = 4, seed: Optional[int] = 0) -> dict:
     rot = geometry.rotation_6d_to_matrix(torch.randn(T - 1, 6, generator=g))
     t_rel = torch.randn(T - 1, 3, generator=g) * 0.2
     direction, mag, dir_mask = geometry.translation_to_direction_magnitude(t_rel)
-    K = geometry.intrinsics_from_hfov(IMAGE_SIZE, IMAGE_SIZE, 90.0).expand(T, 3, 3).clone()
+    K = geometry.intrinsics_from_hfov(IMAGE_WIDTH, IMAGE_HEIGHT, 90.0).expand(T, 3, 3).clone()
     frames = torch.arange(T, dtype=torch.int64)
     depth = rand(T, 1, DEPTH_SIZE, DEPTH_SIZE) * 5 + 0.1
     return {
-        "rgb": rand(T, 3, IMAGE_SIZE, IMAGE_SIZE),
+        "rgb": rand(T, 3, IMAGE_HEIGHT, IMAGE_WIDTH),
         "depth_metric": depth,
         "depth_mask": torch.ones(T, 1, DEPTH_SIZE, DEPTH_SIZE, dtype=torch.bool),
         "teacher_depth": depth / 3.0,
@@ -344,8 +346,8 @@ def random_sample(T: int = 4, seed: Optional[int] = 0) -> dict:
             "contract_version": CONTRACT_VERSION,
             "teacher_checkpoint": "facebook/VGGT-1B",
             "teacher_window": 8,
-            "original_resolution": (256, 256),
-            "processed_resolution": (IMAGE_SIZE, IMAGE_SIZE),
+            "original_resolution": (480, 640),
+            "processed_resolution": (IMAGE_HEIGHT, IMAGE_WIDTH),
         },
     }
 
