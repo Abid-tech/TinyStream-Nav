@@ -12,6 +12,11 @@ license = { text = "Proprietary" }
 authors = [
     { name = "TinyStream-Nav Research Team" }
 ]
+dependencies = [
+    "torch>=2.0",
+    "PyYAML>=6.0",
+    "transformers>=4.45,<6"
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
