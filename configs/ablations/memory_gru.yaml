@@ -1,0 +1,30 @@
+# Memory variant: gru. Only the memory section differs between variants.
+model:
+  name: "tinystream_nav"
+
+  input:
+    image_height: 336
+    image_width: 448
+    channels: 3
+
+  encoder:
+    backbone: "facebook/dinov2-small"
+    pretrained: true
+    freeze_backbone: true
+    patch_size: 14
+    feature_dim: 256        # after the 384 -> 256 projection
+
+  geometry_transformer:
+    num_layers: 4           # self-attention over [memory + patch tokens]
+    num_heads: 8
+    hidden_dim: 256
+    mlp_ratio: 4.0
+
+  memory:
+    type: "gru"
+    num_tokens: 1
+    feature_dim: 256
+
+  outputs:
+    depth: true
+    camera_pose: true
